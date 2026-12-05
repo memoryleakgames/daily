@@ -2,23 +2,43 @@
 
 All content lives in `then-vs-now/js/items.js`. After any change: `python tools/make_schedule.py --report`.
 
-## Status (4 Dec 2026)
-- **80 items, 173 fair rounds** (100 "more", 73 "less"); 6 item-years left out as coin-flips (instant noodles has no fair round yet). Schedule: puzzles #1–#90.
-- **Every price is a first draft and has not been fact-checked.** Claude wrote them from memory of the named sources.
-  Many are well documented (stamps, minimum wage, BLS average prices, EIA petrol, College Board tuition, KFF premiums,
-  Census rent and house prices); others are typical catalogue or menu prices and need a real citation or a swap
-  (TVs, computers, toys, jeans, dry cleaning, babysitting, roller rinks, cinema popcorn, newspapers).
-- The 2025 CPI annual average (322.2) and several 2025 "now" prices (eggs, coffee, gold, petrol) move a lot; check them
-  against the latest published figures, and keep "now" for each item to one year.
-- The writing (item names, jokes, rank titles) needs the owner's review, like the quiz.
+## Status (fact-checked 4 Dec 2026)
+- **52 items, 121 fair rounds** (75 "more", 46 "less"); 1 item-year left out as a coin-flip (cinema ticket 1985).
+  Schedule: puzzles #1–#90, rebuilt after the fact-check.
+- Every item has a `src` (what the numbers are) and, all but the new-video-game item, a `url` (where to check them). 41 items dropped because no
+  source could be found (TVs, computers, printers, jeans, babysitting, roller rinks, popcorn, newspapers, cable,
+  avocados, hard-drive space and so on). 13 new items from BLS average prices replaced some of them.
+- **CPI** checked against the BLS API (series CUUR0000SA0): every year matches. 2025 = 321.9, BLS's published
+  annual average, worked out from 11 months (BLS collected no October 2025 index).
+- **BLS average prices** (24 items, groceries plus gas, electricity and natural gas): annual averages of the
+  monthly figures from the BLS API, rounded to the cent. Where BLS skipped months (oranges, some 1995 and 2025
+  values), it's the average of the months published. Each item's `url` is its data.bls.gov series page.
+- **Other sources**: USPS (stamps), FCC (long distance, revenue per minute), Census (rent, new houses), BTS (airfare,
+  1990s new cars), Kelley Blue Book (2025 new car), College Board (tuition), KFF (family health premiums), DOL
+  (minimum wage), LBMA/World Gold Council (gold), Bankrate (ATM fees), Cinema United (cinema tickets, 2024 is
+  the latest year), Pollstar (concerts), The Economist's burger index, launch prices for consoles, games, toys and
+  the first mobile phone.
 
-## Fact-check checklist (before launch)
-1. For each item: find the source page for every "then" price and the "now" price; put the URL in `src`
-   (or a `url` field), and correct the number. Drop an item-year that can't be sourced.
-2. Confirm the CPI table against BLS series CUUR0000SA0 annual averages.
+### Approximate or worth a second look
+- Mobile phone bill: the 1995 CTIA average bill against the 2025 J.D. Power single-line average (not quite the same
+  measure). Home internet 2025: Reviews.org average plan price ($68); survey bills run higher (~$81).
+- CD 2025 ($13) is a typical new-CD price, not a published average. 1990 is RIAA retail value ÷ units shipped.
+- Theme park 2025 ($144) is the cheapest date; the name and joke say so.
+- Console 2025 is the bestselling console's price after the August 2025 rise ($549.99).
+- Some `url`s are the publisher's landing page rather than the exact table (Pollstar, Cinema United, allears.net),
+  and several US government sites block automated checks (FCC, BTS, DOL), so those links were not opened.
+
+### Repetition
+With 121 rounds for 450 slots, the 90-day schedule repeats: an item can come back after 4 days and the same
+item-and-year after 15. More sourced items would fix it. The BLS API (free, no key, 25 requests a day) has more
+average-price series; non-grocery items need a published source each.
+
+## Fact-check checklist (for new items)
+1. Find the source page for every "then" price and the "now" price; put it in `src` and `url`. No source, no item.
+2. BLS average prices: https://api.bls.gov/publicAPI/v1/timeseries/data/APU0000<code>; average the 12 months.
 3. Run `python tools/make_schedule.py --report`: fix any missing jokes, and note rounds that flipped answer.
 4. Before launch only: `--rebuild` is allowed. After launch, never change a past day.
 
 ## Ideas for more items
-Haircut, school lunch, college textbook, wedding, daycare, pager plan, photo developing, phone book ad,
-bus fare, parking, prom tickets, cereal, peanut butter, orange juice, sugar, tomatoes, pizza delivery.
+Haircut, school lunch, college textbook, wedding, daycare, bus fare, parking, cereal, peanut butter (BLS stopped
+publishing it), chicken, ice cream, pizza delivery.
