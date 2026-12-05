@@ -3,7 +3,8 @@
 Studio-wide rules (stack, look, palette, tone, git) are in `../CLAUDE.md`. This file adds Daily-specific detail.
 Repo `memoryleakgames/daily` (not created on GitHub yet), to be served at https://memoryleakgames.com/daily/.
 `DESIGN.md` holds the design the owner approved on 4 Dec 2026 (full doc: https://claude.ai/artifact/WJwJzTb2rX3C5Fp6xhacqh);
-change it when the rules change. `CONTENT.md` tracks the price fact-check.
+change it when the rules change. `CONTENT.md` tracks the price fact-check. Writing and prices review doc (all
+player-facing copy and every price, generated from items.js on 4 Dec 2026): https://claude.ai/artifact/JBhX9WgxPmVbzAcZtru5Gm
 
 ## Layout
 - `index.html` – the hub (/daily/): one card per Daily game with today's state and streak.
