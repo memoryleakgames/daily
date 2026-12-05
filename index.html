@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MemoryLeak Daily · MemoryLeak Games</title>
+  <meta name="description" content="A new puzzle every day. Keep the streak, share the score. Free, in the browser, no ads.">
+  <meta name="theme-color" content="#FFC845">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ML Daily">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+
+  <link rel="canonical" href="https://memoryleakgames.com/daily/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://memoryleakgames.com/daily/">
+  <meta property="og:title" content="MemoryLeak Daily">
+  <meta property="og:description" content="A new puzzle every day. Keep the streak, share the score.">
+  <meta property="og:image" content="https://memoryleakgames.com/daily/images/daily-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MemoryLeak Daily: a new puzzle every day.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MemoryLeak Daily">
+  <meta name="twitter:description" content="A new puzzle every day. Keep the streak, share the score.">
+  <meta name="twitter:image" content="https://memoryleakgames.com/daily/images/daily-card.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared/daily.css">
+  <style>
+    .hub h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); margin: 0 0 6px; }
+    .hub .dek { font-size: 1.2rem; font-weight: 500; margin: 0 0 22px; }
+    .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .game {
+      display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; padding: 16px;
+      color: #000; text-decoration: none; background: #fff; border: var(--border); box-shadow: var(--shadow);
+    }
+    .game:active { transform: translate(5px, 5px); box-shadow: none; }
+    .game:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+    .game .art { grid-row: span 2; padding: 4px; background: var(--accent); border: var(--border); }
+    .game .art canvas { width: 64px; height: 64px; }
+    .game h2 { font-size: 1.5rem; }
+    .game p { margin: 0; }
+    .game .state { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-top: 8px; padding-top: 10px; border-top: 2px solid #000; font-weight: 700; }
+    .game .state span:last-child { padding: 2px 10px; background: var(--accent); border: 2px solid #000; }
+    .game.soon { background: var(--beige); box-shadow: var(--shadow-sm); }
+    .game.soon .art { background: #fff; }
+    .note { max-width: 640px; margin-top: 28px; }
+    @media (max-height: 480px) and (min-width: 500px) {
+      .hub h1 { font-size: 1.8rem; }
+      .hub .dek { font-size: 1rem; margin-bottom: 10px; }
+      .game { padding: 10px; box-shadow: var(--shadow-sm); }
+      .game .art canvas { width: 32px; height: 32px; }
+      .game h2 { font-size: 1.2rem; }
+      .game .state { margin-top: 4px; padding-top: 6px; }
+      .note { margin-top: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="daily-head">
+    <a class="daily-brand" href="./">
+      <span id="head-icon"></span>
+      <span><b>MemoryLeak Daily</b><small id="head-date"></small></span>
+    </a>
+  </header>
+
+  <main class="hub">
+    <h1>MemoryLeak Daily</h1>
+    <p class="dek">A new puzzle every day. Keep the streak, share the score.</p>
+    <div class="games">
+      <a class="game" href="then-vs-now/">
+        <span class="art" id="tvn-art"></span>
+        <h2>Then vs Now</h2>
+        <p>Five prices from back then. Did they beat inflation?</p>
+        <div class="state"><span id="tvn-streak">About a minute</span><span id="tvn-state">Play ▶</span></div>
+      </a>
+      <div class="game soon" aria-label="Coming later: What Year Is This Room?">
+        <span class="art" id="room-art"></span>
+        <h2>What Year Is This Room?</h2>
+        <p>One room, one year. How close can you get?</p>
+        <div class="state"><span>Coming later</span></div>
+      </div>
+    </div>
+    <p class="fine note">New puzzles appear at midnight, your time. Scores and streaks are saved on this device only.
+      No reminders, no nagging: miss a day and nothing bad happens.</p>
+  </main>
+
+  <footer class="foot">A daily habit from <a href="https://memoryleakgames.com/">MemoryLeak Games</a>. Free, no ads, no accounts.</footer>
+
+  <script src="shared/daily.js"></script>
+  <script src="shared/sprites.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const D = window.Daily;
+      const TVN_LAUNCH = D.LAUNCH["then-vs-now"];
+      document.getElementById("head-icon").appendChild(D.spriteCanvas("tag", 1));
+      document.getElementById("tvn-art").appendChild(D.spriteCanvas("tag", 1));
+      document.getElementById("room-art").appendChild(D.spriteCanvas("home", 1));
+      document.getElementById("head-date").textContent = D.prettyDate(D.today());
+      const n = Math.max(1, D.puzzleNumber(TVN_LAUNCH));
+      const res = D.result("then-vs-now", n), st = D.stats("then-vs-now", n, 5);
+      document.getElementById("tvn-state").textContent = res ? "Today: " + res.s + "/5 ✓" : "Play #" + n + " ▶";
+      if (st.current > 1) document.getElementById("tvn-streak").textContent = "Streak: " + st.current + " days";
+    })();
+  </script>
+  <script src="https://memoryleakgames.com/brand/arcade-bar.js" defer></script>
+  <script src="https://memoryleakgames.com/brand/home-screen-tip.js" defer></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4a791e67596e4e0abd8a92e2fd5c1e85"}'></script>
+</body>
+</html>

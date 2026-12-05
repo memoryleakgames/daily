@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Then vs Now · MemoryLeak Daily</title>
+  <meta name="description" content="Five prices from back then. Did they beat inflation? A new puzzle every day from MemoryLeak Games.">
+  <meta name="theme-color" content="#FFC845">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Then vs Now">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png">
+
+  <link rel="canonical" href="https://memoryleakgames.com/daily/then-vs-now/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://memoryleakgames.com/daily/then-vs-now/">
+  <meta property="og:title" content="Then vs Now · MemoryLeak Daily">
+  <meta property="og:description" content="Five prices from back then. Did they beat inflation? New puzzle every day.">
+  <meta property="og:image" content="https://memoryleakgames.com/daily/images/then-vs-now-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Then vs Now: a 1999 cinema ticket for $5.08. Today it costs more or less than inflation says?">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Then vs Now · MemoryLeak Daily">
+  <meta name="twitter:description" content="Five prices from back then. Did they beat inflation? New puzzle every day.">
+  <meta name="twitter:image" content="https://memoryleakgames.com/daily/images/then-vs-now-card.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/daily.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <header class="daily-head">
+    <a class="daily-brand" href="../" aria-label="MemoryLeak Daily home">
+      <span id="head-icon"></span>
+      <span><b>Then vs Now</b><small id="head-num">MemoryLeak Daily</small></span>
+    </a>
+    <div class="head-buttons">
+      <button type="button" class="icon-btn" id="mute-btn" aria-pressed="false" aria-label="Sound on">🔊</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- Start -->
+    <section class="screen" id="start">
+      <p class="kicker" id="s-kicker">Puzzle #1</p>
+      <h1>Then vs Now</h1>
+      <p class="dek">Five prices from back then. Did they beat inflation?</p>
+      <ol class="how">
+        <li>You see something's price in an old year, and what it <b>would</b> cost today if it had only kept up with inflation.</li>
+        <li>Guess: does it <b>really</b> cost more or less than that today?</li>
+        <li>Five rounds, about a minute. A new puzzle every day at midnight.</li>
+      </ol>
+      <p class="how-short">Five rounds, about a minute. A new puzzle every midnight.</p>
+      <div class="row">
+        <button type="button" class="btn primary" id="play-btn">Play today's puzzle ▶</button>
+        <button type="button" class="btn small" id="s-archive-btn">Archive</button>
+      </div>
+      <p class="fine" id="s-note"></p>
+    </section>
+
+    <!-- A round -->
+    <section class="screen" id="round" hidden>
+      <div class="r-top">
+        <span class="r-num" id="r-num">Round 1 of 5</span>
+        <span class="pips" id="pips" aria-hidden="true"></span>
+      </div>
+      <div class="r-body">
+        <div class="item">
+          <span class="item-art" id="item-art"></span>
+          <div>
+            <span class="year" id="item-year">1999</span>
+            <h2 id="item-name" tabindex="-1"></h2>
+          </div>
+        </div>
+        <div class="tags">
+          <div class="tag then"><span class="tag-label" id="then-label">Then</span><b id="then-price"></b></div>
+          <div class="tag infl"><span class="tag-label" id="infl-label">With inflation alone</span><b id="infl-price"></b></div>
+        </div>
+        <div class="choose" id="choose">
+          <p class="ask" id="ask">Today it really costs…</p>
+          <div class="choices">
+            <button type="button" class="btn choice more" id="more-btn">More ▲</button>
+            <button type="button" class="btn choice less" id="less-btn">Less ▼</button>
+          </div>
+        </div>
+        <div class="reveal" id="reveal" hidden aria-live="polite">
+          <p class="verdict" id="verdict"></p>
+          <p class="real" id="real"></p>
+          <p class="joke" id="joke"></p>
+          <button type="button" class="btn primary" id="next-btn">Next ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- End of a puzzle -->
+    <section class="screen" id="end" hidden>
+      <div class="e-top">
+        <div class="e-score">
+          <p class="kicker" id="e-kicker">Puzzle #1</p>
+          <p class="big"><b id="e-score">0</b>/5</p>
+          <p class="rank" id="e-rank"></p>
+          <p class="grid" id="e-grid" aria-hidden="true"></p>
+        </div>
+        <div class="e-side">
+          <div class="row">
+            <button type="button" class="btn primary" id="share-btn">Share ▶</button>
+            <button type="button" class="btn small" id="e-archive-btn">Archive</button>
+          </div>
+          <p class="status" id="share-status" aria-live="polite"></p>
+          <textarea class="share-text" id="share-text" rows="4" readonly hidden aria-label="Your result to copy"></textarea>
+          <p class="e-note" id="e-note"></p>
+        </div>
+      </div>
+      <ol class="recap" id="recap"></ol>
+      <h2 class="sub">Your stats</h2>
+      <dl class="stats" id="stats"></dl>
+      <div class="spread" id="spread" aria-label="How your scores spread"></div>
+      <p class="fine">Saved on this device only. <a href="../">More from MemoryLeak Daily</a></p>
+    </section>
+
+    <!-- Archive -->
+    <section class="screen" id="archive" hidden>
+      <div class="a-top">
+        <h2>Archive</h2>
+        <button type="button" class="btn small" id="a-back-btn">Back</button>
+      </div>
+      <p class="fine">Every puzzle so far. Archive plays are saved, but don't change your streak.</p>
+      <ol class="a-list" id="a-list"></ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Prices in US dollars; inflation from the US consumer price index. <a href="https://memoryleakgames.com/">MemoryLeak Games</a>
+  </footer>
+
+  <script src="../shared/daily.js"></script>
+  <script src="../shared/sprites.js"></script>
+  <script src="js/items.js"></script>
+  <script src="js/schedule.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="https://memoryleakgames.com/brand/arcade-bar.js" defer></script>
+  <script src="https://memoryleakgames.com/brand/home-screen-tip.js" defer></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4a791e67596e4e0abd8a92e2fd5c1e85"}'></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "MemoryLeak Daily",
+  "short_name": "ML Daily",
+  "description": "A new puzzle every day. Keep the streak, share the score.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF7F0",
+  "theme_color": "#FFC845",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

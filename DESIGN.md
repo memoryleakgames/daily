@@ -1,0 +1,38 @@
+# MemoryLeak Daily: Then vs Now – design (approved 4 Dec 2026)
+
+Full design doc: https://claude.ai/artifact/WJwJzTb2rX3C5Fp6xhacqh. This is the short version kept with the code.
+
+*Five prices a day. Did they beat inflation?*
+
+## Shape
+- Repo `daily` → memoryleakgames.com/daily/ is a small hub; Then vs Now lives at /daily/then-vs-now/ from day one, so
+  links never move when What Year Is This Room? joins. Shared streak/stats/share code for all Daily games.
+- A round: item and year, its old price, and what it would cost now with inflation alone. Guess: does it really
+  cost **more** or **less** today? Reveal the real price, the % gap and a joke.
+- 5 rounds a day, 1 point each; a rank title per score (0–5). Easy to hard; both answers every day; no round within
+  10% of the inflation price.
+
+## Daily puzzle
+- Puzzle number from the player's local date; new puzzle at local midnight. The schedule ships in a JS file, built by
+  a script from the item list. Launch with 90 days; top up a quarter at a time.
+
+## Content
+- US dollars and US sources; studio spelling. About 75–100 items, each priced in several years (mostly 1985–2010) so an
+  item can return with a different year. Claude drafts items, prices, sources and jokes; the owner reviews all writing;
+  every price is fact-checked against its source before launch.
+
+## Streaks, sharing, archive
+- Streak, best streak, played, average and score spread, in localStorage only. No nagging of any kind; a broken
+  streak gets a joke. Archive plays are saved but never change the streak.
+- Share: plain text, no spoilers (🟩/🟥 only), puzzle number, score, rank title and link. Share sheet on phones,
+  clipboard on desktop. One fixed 1200x630 preview for the game and one for the hub.
+- Archive: every past puzzle, newest first, with your score.
+
+## Look, sound, devices, analytics
+- Studio frame with sunny; glow for right, coral for wrong; price-tag panels. 12 code-drawn 32x32 category sprites.
+- Synthesized cash-register ding / receipt buzz, shared mute.
+- Touch, mouse and keyboard; installable; main buttons visible at 700x260.
+- Cloudflare page views only.
+
+## Not in the first version
+Global stats, leaderboards, accounts, cross-device streaks, the second Daily game.

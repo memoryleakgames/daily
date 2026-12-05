@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!--
+  Source for the Daily's home-screen icons and favicon (icons/icon-*.png): the price-tag sprite on a sunny tile.
+  ?s=SIZE sets the size; ?bg=0 drops the background (favicon). tools/make_images.py renders 512, 192, 180 and 32.
+-->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../shared/sprites.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const N = +(q.get("s") || 512), bg = q.get("bg") !== "0";
+  const cv = document.getElementById("c"); cv.width = cv.height = N;
+  const x = cv.getContext("2d"); x.imageSmoothingEnabled = false;
+  if (bg) { x.fillStyle = "#FFC845"; x.fillRect(0, 0, N, N); }
+  const s = Math.max(1, Math.floor((bg ? N * 0.78 : N) / 32));
+  const off = Math.floor((N - 32 * s) / 2);
+  window.Daily.drawSprite(x, "tag", off, off, s);
+</script>
+</body></html>
