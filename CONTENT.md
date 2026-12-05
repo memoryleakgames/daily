@@ -3,9 +3,11 @@
 All content lives in `then-vs-now/js/items.js`. After any change: `python tools/make_schedule.py --report`.
 
 ## Status (fact-checked 4 Dec 2026)
-- **67 items, 157 fair rounds** (94 "more", 63 "less"); 1 item-year left out as a coin-flip (cinema ticket 1985).
+- **71 items, 171 fair rounds** (104 "more", 67 "less"); 1 item-year left out as a coin-flip (cinema ticket 1985).
   Schedule: puzzles #1–#90, rebuilt after the fact-check. 15 more BLS items were added the same day (steaks,
-  chicken, wine, strawberries, diesel, heating oil and others).
+  chicken, wine, strawberries, diesel, heating oil and others), then 4 from other yearly series: postcard
+  postage (USPS), Medicare Part B premium (SSA), the Twelve Days of Christmas gifts (PNC Christmas Price Index)
+  and Thanksgiving dinner for ten (American Farm Bureau).
 - Every item has a `src` (what the numbers are) and, all but the new-video-game item, a `url` (where to check them). 41 items dropped because no
   source could be found (TVs, computers, printers, jeans, babysitting, roller rinks, popcorn, newspapers, cable,
   avocados, hard-drive space and so on). 28 new items from BLS average prices replaced some of them.
@@ -30,7 +32,7 @@ All content lives in `then-vs-now/js/items.js`. After any change: `python tools/
   and several US government sites block automated checks (FCC, BTS, DOL), so those links were not opened.
 
 ### Repetition
-With 157 rounds for 450 slots, the 90-day schedule repeats: half the time an item returns within 11 days, and the
+With 171 rounds for 450 slots, the 90-day schedule repeats: half the time an item returns within 11 days, and the
 same item-and-year comes back after 15–31 days. Groceries are now half the items, so the schedule allows 3 grocery
 rounds a day. Most other BLS average-price series that are still published are already in; more variety now needs
 non-grocery items, each with its own published source.
@@ -42,5 +44,8 @@ non-grocery items, each with its own published source.
 4. Before launch only: `--rebuild` is allowed. After launch, never change a past day.
 
 ## Ideas for more items
+Checked but not added (older years not confirmed from a primary page): passport fee (State Dept), KFF single
+premium and deductible before 2025, NAR existing-home median, NCES room and board, AAA driving costs, USDA food plans.
+
 Haircut, school lunch, college textbook, wedding, daycare, bus fare, parking, cereal, peanut butter (BLS stopped
 publishing it), chicken, ice cream, pizza delivery.
