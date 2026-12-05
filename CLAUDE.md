@@ -1,7 +1,8 @@
 # MemoryLeak Daily (launching with Then vs Now)
 
 Studio-wide rules (stack, look, palette, tone, git) are in `../CLAUDE.md`. This file adds Daily-specific detail.
-Repo `memoryleakgames/daily` (not created on GitHub yet), to be served at https://memoryleakgames.com/daily/.
+Repo `memoryleakgames/daily`, served at https://memoryleakgames.com/daily/ (live; puzzle #1 = 14 Dec 2026, so
+before that date the game plays #1 as a preview).
 `DESIGN.md` holds the design the owner approved on 4 Dec 2026 (full doc: https://claude.ai/artifact/WJwJzTb2rX3C5Fp6xhacqh);
 change it when the rules change. `CONTENT.md` tracks the price fact-check. Writing and prices review doc (all
 player-facing copy and every price, generated from items.js on 4 Dec 2026): https://claude.ai/artifact/JBhX9WgxPmVbzAcZtru5Gm
