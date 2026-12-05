@@ -9,7 +9,7 @@ Past days never change: the script keeps every day already in schedule.js and on
 Rules for a day (relaxed step by step only when the item list can't meet them):
   - every round is a fair call: today's real price is more than 10% above or below the inflation-only price;
   - both answers appear, and never all five the same (at least 2 of each where possible);
-  - at most 2 rounds from one category;
+  - at most 2 rounds from one category (3 from groceries, which holds about half the items);
   - an item isn't used again within 10 days, and the same item + year not within 60 days;
   - rounds run from the most obvious (biggest gap) to the closest call.
 --report prints every item + year with its answer and gap, and any that are left out.
@@ -89,7 +89,7 @@ def pick_day(pool, history, rng):
             for r in (easy[:1] + hard[:1] + ok):
                 if len(day) == 5:
                     break
-                if r["id"] in ids or want[r["ans"]] == 0 or cats.get(r["cat"], 0) >= max_cat:
+                if r["id"] in ids or want[r["ans"]] == 0 or cats.get(r["cat"], 0) >= max_cat + (r["cat"] == "groceries"):
                     continue
                 day.append(r); ids.add(r["id"]); cats[r["cat"]] = cats.get(r["cat"], 0) + 1; want[r["ans"]] -= 1
             if len(day) == 5:

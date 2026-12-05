@@ -3,14 +3,15 @@
 All content lives in `then-vs-now/js/items.js`. After any change: `python tools/make_schedule.py --report`.
 
 ## Status (fact-checked 4 Dec 2026)
-- **52 items, 121 fair rounds** (75 "more", 46 "less"); 1 item-year left out as a coin-flip (cinema ticket 1985).
-  Schedule: puzzles #1–#90, rebuilt after the fact-check.
+- **67 items, 157 fair rounds** (94 "more", 63 "less"); 1 item-year left out as a coin-flip (cinema ticket 1985).
+  Schedule: puzzles #1–#90, rebuilt after the fact-check. 15 more BLS items were added the same day (steaks,
+  chicken, wine, strawberries, diesel, heating oil and others).
 - Every item has a `src` (what the numbers are) and, all but the new-video-game item, a `url` (where to check them). 41 items dropped because no
   source could be found (TVs, computers, printers, jeans, babysitting, roller rinks, popcorn, newspapers, cable,
-  avocados, hard-drive space and so on). 13 new items from BLS average prices replaced some of them.
+  avocados, hard-drive space and so on). 28 new items from BLS average prices replaced some of them.
 - **CPI** checked against the BLS API (series CUUR0000SA0): every year matches. 2025 = 321.9, BLS's published
   annual average, worked out from 11 months (BLS collected no October 2025 index).
-- **BLS average prices** (24 items, groceries plus gas, electricity and natural gas): annual averages of the
+- **BLS average prices** (39 items, groceries plus gas, diesel, heating oil, electricity and natural gas): annual averages of the
   monthly figures from the BLS API, rounded to the cent. Where BLS skipped months (oranges, some 1995 and 2025
   values), it's the average of the months published. Each item's `url` is its data.bls.gov series page.
 - **Other sources**: USPS (stamps), FCC (long distance, revenue per minute), Census (rent, new houses), BTS (airfare,
@@ -29,9 +30,10 @@ All content lives in `then-vs-now/js/items.js`. After any change: `python tools/
   and several US government sites block automated checks (FCC, BTS, DOL), so those links were not opened.
 
 ### Repetition
-With 121 rounds for 450 slots, the 90-day schedule repeats: an item can come back after 4 days and the same
-item-and-year after 15. More sourced items would fix it. The BLS API (free, no key, 25 requests a day) has more
-average-price series; non-grocery items need a published source each.
+With 157 rounds for 450 slots, the 90-day schedule repeats: half the time an item returns within 11 days, and the
+same item-and-year comes back after 15–31 days. Groceries are now half the items, so the schedule allows 3 grocery
+rounds a day. Most other BLS average-price series that are still published are already in; more variety now needs
+non-grocery items, each with its own published source.
 
 ## Fact-check checklist (for new items)
 1. Find the source page for every "then" price and the "now" price; put it in `src` and `url`. No source, no item.
