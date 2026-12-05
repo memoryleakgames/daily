@@ -111,7 +111,7 @@
       "then": { "1990": 1.09, "1995": 0.89, "2010": 2.93 },
       "src": "BLS average price data, fuel oil #2, per gallon",
       "url": "https://data.bls.gov/timeseries/APU000072511",
-      "more": "More. Put a jumper on. You know who said that.",
+      "more": "More. Your dad's 'put a jumper on' policy remains in force.",
       "less": "Less. Still not enough to stop the thermostat wars." },
 
     { "id": "eggs", "name": "A dozen eggs", "cat": "groceries", "now": [2025, 4.25],
