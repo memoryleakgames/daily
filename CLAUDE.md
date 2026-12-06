@@ -16,15 +16,21 @@ player-facing copy and every price, generated from items.js on 4 Dec 2026): http
     the 12 Then vs Now categories plus `tag` (the icon). `Daily.spriteCanvas(id, scale)` draws at whole scales.
   - `daily.css` – studio look, header, buttons, stats.
 - `then-vs-now/` – the first game (/daily/then-vs-now/). Classic scripts on `window.TVN`; load order
-  daily, sprites, items, schedule, audio, game.
+  daily, sprites, items, schedule, audio, shop, game.
   - `js/items.js` – ALL content: the CPI table and every item (prices by year, now price, source, jokes). The block
     between the `/*ITEMS*/` markers must stay strict JSON (the schedule script parses it).
   - `js/schedule.js` – generated: 5 rounds ("item@year") per puzzle, puzzle #1 first. Never edit by hand.
   - `js/game.js` – screens (start, round, end, archive), keyboard (↑/M more, ↓/L less, Enter next).
+  - `js/shop.js` – the round's world (refit 6 Dec 2026): a 90s corner shop drawn on `#shop-bg` around the round's
+    HTML. The HTML lays out the product, the shelf ticket and the buttons; shop.js measures them (layout offsets, so
+    animations don't count) and draws pegboard, shelves, stock (seeded per round), strip light and floor; plus the
+    pricing gun (`TVN.gunAt`). Whole-step pixel scales: `--s` (shop) and `--p` (product), set by `TVN.shop.fit()`.
+    The round is full-screen (`body.in-shop` hides the footer); every other screen keeps the studio look.
 - `tools/make_schedule.py` – builds/extends the schedule. Keeps every existing day; `--days N` extends to N;
   `--report` lists every round with its answer and gap; `--rebuild` starts over (only before launch).
 - `tools/make_images.py` – renders the link previews (`images/*-card.png`), the home page card (`images/home-card.png`,
-  1200x675) and `icons/` with headless Edge from `social/card.html` and `tools/icon.html`.
+  1200x675) and `icons/` with headless Edge from `social/card.html` and `tools/icon.html`. Then vs Now's two pictures
+  draw the real shop with shop.js. The hub picture (`daily-card.png`) was kept as it was in the refit.
 
 ## Rules worth knowing
 - Puzzle number = days since `Daily.LAUNCH[game]` by the player's local date, +1. New puzzle at local midnight.
@@ -37,9 +43,10 @@ player-facing copy and every price, generated from items.js on 4 Dec 2026): http
 - No guilt: no countdowns, reminders or "save your streak" warnings. A broken streak gets a joke.
 - Saved data: `localStorage` `mld.<game>` (results by puzzle number), `mld.<game>.progress` (mid-puzzle picks, so a
   reload doesn't give a second go), `mld.muted`.
-- Testing: `?date=YYYY-MM-DD` pretends it's that day; `?p=N` opens archive puzzle N; console `TVN.debug.reset()`.
+- Testing: `?date=YYYY-MM-DD` pretends it's that day; `?p=N` opens archive puzzle N; console `TVN.debug.reset()`;
+  `?motion` plays the gun and other animations even when the device asks for reduced motion (the in-app browser does).
   Clipboard copy needs a real click (not a scripted one).
 - Short screens: every screen's main button must show at 700x260 under the arcade bar (start uses a one-line intro
-  there; the round puts More/Less and the reveal beside the price tags).
+  there; in the round the ticket stands on the shelf beside the product, with More/Less and the shelf talker on the right).
 - Local server: launch config `daily` (port 8160) in `memoryleakgames/.claude/launch.json` serves the studio folder,
   so the hub is at http://localhost:8160/daily/ and the game at http://localhost:8160/daily/then-vs-now/.

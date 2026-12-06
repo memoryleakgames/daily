@@ -34,6 +34,17 @@
     setMuted: function (m) { muted = window.Daily.muted(m); },
     unlock: function () { if (!muted) tone(1, 0, 0.01, "sine", 0.0002); },
     click: function () { if (muted) return; tone(660, 0, 0.05, "square", 0.04); },
+    // The pricing gun: a short noise "ka" and a low "chunk".
+    gun: function () {
+      if (muted) return;
+      const a = ctx(); if (!a) return;
+      const len = Math.floor(a.sampleRate * 0.05), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const n = a.createBufferSource(), g = a.createGain();
+      n.buffer = buf; g.gain.value = 0.12;
+      n.connect(g).connect(a.destination); n.start();
+      tone(110, 0.04, 0.09, "square", 0.07, 60);
+    },
     // Right: a cash-register "ka-ching".
     right: function () {
       if (muted) return;

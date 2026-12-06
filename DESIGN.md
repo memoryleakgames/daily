@@ -29,8 +29,14 @@ Full design doc: https://claude.ai/artifact/WJwJzTb2rX3C5Fp6xhacqh. This is the 
 - Archive: every past puzzle, newest first, with your score.
 
 ## Look, sound, devices, analytics
-- Studio frame with sunny; glow for right, coral for wrong; price-tag panels. 12 code-drawn 32x32 category sprites.
-- Synthesized cash-register ding / receipt buzz, shared mute.
+- Studio frame with sunny (start, end, archive, hub, share cards); glow for right, coral for wrong.
+  12 code-drawn 32x32 category sprites.
+- Refit (6 Dec 2026, owner's picks): the round is a world of its own, a 90s corner shop drawn as a pixel scene on a
+  canvas: pegboard gondola shelving restocked with generic packaging each round, a flickering strip light, lino floor.
+  The round's item stands on the middle shelf with a shelf-edge ticket (then price, inflation price). On a pick, a
+  pricing gun swoops in and stickers today's price over the ticket's corner ("ka-chunk"), then a yellow shelf talker
+  shows the verdict, today's price and the joke. Only the round changed; menus, hub and rules are as before.
+- Synthesized cash-register ding / receipt buzz / pricing-gun ka-chunk, shared mute.
 - Touch, mouse and keyboard; installable; main buttons visible at 700x260.
 - Cloudflare page views only.
 

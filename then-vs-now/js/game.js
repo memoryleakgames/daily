@@ -63,6 +63,7 @@
   /* ---- Screens ---- */
   function show(id) {
     ["start", "round", "end", "archive"].forEach(function (s) { $(s).hidden = s !== id; });
+    document.body.classList.toggle("in-shop", id === "round"); // the round is a full-screen shop; menus stay studio
     window.scrollTo(0, 0);
   }
 
@@ -100,22 +101,47 @@
 
   function showRound() {
     const r = state.rounds[state.i];
-    state.revealed = false;
+    state.revealed = false; state.ready = false;
     $("r-num").textContent = "Round " + (state.i + 1) + " of " + ROUNDS;
     pips();
-    const art = $("item-art"); art.innerHTML = "";
+    const art = $("product"); art.innerHTML = "";
     art.appendChild(D.spriteCanvas(r.item.cat, 1, D.CATEGORY_NAMES[r.item.cat])); // CSS scales it up in whole steps
-    $("item-year").textContent = r.year;
+    art.style.setProperty("--gap", spriteGap(r.item.cat)); // so the product stands on the shelf
+    art.classList.remove("drop"); void art.offsetWidth; art.classList.add("drop");
     $("item-name").textContent = r.item.name;
+    $("sticker").hidden = true; $("sticker").classList.remove("slap");
     $("then-label").textContent = "Then (" + r.year + ")";
     $("then-price").textContent = money(r.then, r);
     $("infl-label").textContent = "With inflation alone (" + r.nowYear + ")";
     $("infl-price").textContent = r.infl === 0 ? "Still free" : money(r.infl, r);
     $("ask").textContent = "In " + r.nowYear + " it really costs…";
+    // Fill the shelf talker now (still hidden) so it reserves its space and the shelf stays put on the reveal.
+    fillReveal(r, r.ans === "more" ? "Right! It's more." : "Nope. It's less.");
     $("choose").hidden = false; $("reveal").hidden = true;
     $("round").classList.remove("was-right", "was-wrong");
     show("round");
+    T.shop.fit();
+    T.shop.restock(state.n * 10 + state.i + 1); // new stock on the shelves each round
     $("item-name").focus({ preventScroll: true });
+  }
+
+  function fillReveal(r, verdict) {
+    $("verdict").textContent = verdict;
+    $("real").innerHTML = "";
+    const b = document.createElement("b");
+    b.textContent = r.now === 0 ? "Free" : money(r.now, r);
+    $("real").append("Today: ", b, " · " + gapText(r));
+    $("joke").textContent = r.item[r.ans] || "";
+    $("next-btn").textContent = state.i + 1 < ROUNDS ? "Next ▶" : "See my score ▶";
+  }
+
+  // Empty art-pixel rows under a sprite, so it can stand on the shelf.
+  function spriteGap(id) {
+    let bottom = 0;
+    (D.SPRITES[id] || []).forEach(function (op) {
+      bottom = Math.max(bottom, op[0] === "l" ? Math.max(op[2], op[4]) + 1 : op[2] + op[4]);
+    });
+    return Math.max(0, 32 - bottom);
   }
 
   function pips() {
@@ -135,22 +161,30 @@
     state.revealed = true;
     state.picks.push(ok ? 1 : 0);
     setProgress({ n: state.n, r: state.picks });
-    if (ok) T.sound.right(); else T.sound.wrong();
+    $("choose").hidden = true;
+    const today = r.now === 0 ? "Free" : money(r.now, r);
+    $("sticker-price").textContent = today;
+    // The pricing gun swoops in and stickers today's price over the ticket, then the shelf talker shows the verdict.
+    T.gunAt($("sticker"), function () {
+      T.sound.gun();
+      const st = $("sticker"); st.hidden = false; st.classList.remove("slap"); void st.offsetWidth; st.classList.add("slap");
+      setTimeout(function () { if (ok) T.sound.right(); else T.sound.wrong(); }, 120);
+    }, function () { reveal(r, ok); });
+  }
+
+  function reveal(r, ok) {
+    if (!state || state.ready) return;
     pips();
     $("round").classList.add(ok ? "was-right" : "was-wrong");
-    $("verdict").textContent = (ok ? "Right! " : "Nope. ") + "It's " + r.ans + ".";
-    $("real").innerHTML = "";
-    const b = document.createElement("b");
-    b.textContent = r.now === 0 ? "Free" : money(r.now, r);
-    $("real").append("Today: ", b, " · " + gapText(r));
-    $("joke").textContent = r.item[r.ans] || "";
-    $("next-btn").textContent = state.i + 1 < ROUNDS ? "Next ▶" : "See my score ▶";
-    $("choose").hidden = true; $("reveal").hidden = false;
+    fillReveal(r, (ok ? "Right! " : "Nope. ") + "It's " + r.ans + ".");
+    $("reveal").hidden = false;
+    state.ready = true;
+    T.shop.draw();
     $("next-btn").focus({ preventScroll: true });
   }
 
   function next() {
-    if (!state || !state.revealed) return;
+    if (!state || !state.ready) return;
     T.sound.click();
     state.i++;
     if (state.i < ROUNDS) showRound(); else finish();
@@ -286,10 +320,12 @@
     if (!$("round").hidden) {
       if (!state.revealed && (e.key === "ArrowUp" || e.key === "m" || e.key === "M")) { e.preventDefault(); guess("more"); }
       else if (!state.revealed && (e.key === "ArrowDown" || e.key === "l" || e.key === "L")) { e.preventDefault(); guess("less"); }
-      else if (state.revealed && e.key === "ArrowRight") { e.preventDefault(); next(); } // Enter/Space press the focused Next button
+      else if (state.ready && e.key === "ArrowRight") { e.preventDefault(); next(); } // Enter/Space press the focused Next button
     }
   });
 
+  T.shop.init();
+  if (/[?&]motion(=|&|$)/.test(location.search)) document.body.classList.add("motion"); // test: animate despite reduced motion
   const icon = D.spriteCanvas("tag", 1); $("head-icon").appendChild(icon);
 
   T.debug = {

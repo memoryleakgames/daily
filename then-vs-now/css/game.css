@@ -13,48 +13,84 @@
 
 .how-short { display: none; margin: 0 0 10px; font-weight: 500; }
 
-/* ---- Round ---- */
-.r-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+/* ---- Round: the corner shop (a world of its own; js/shop.js draws the room on #shop-bg) ----
+   --s = shop art pixel size, --p = featured product scale; both whole numbers set by js/shop.js. */
+body.in-shop .foot { display: none; }
+body.in-shop main { max-width: none; padding: 0; display: flex; flex-direction: column; }
+.shop {
+  --s: 3; --p: 4; --tag: #F7F3E6; --tag-ink: #2A2622; --gun: #FF9F1C; --talker: #FFE14D;
+  flex: 1; position: relative; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto;
+  justify-items: center; gap: 10px; min-height: 420px;
+  padding: calc(var(--s) * 8px) max(14px, env(safe-area-inset-left)) 18px;
+  animation: none;
+}
+#shop-bg { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; z-index: 0; }
+.shop > :not(canvas) { position: relative; z-index: 1; }
+.gun { position: absolute !important; z-index: 3 !important; image-rendering: pixelated; pointer-events: none; transform-origin: 20% 50%; }
+
+.hud {
+  justify-self: start; display: flex; align-items: center; gap: 12px; padding: 4px 10px;
+  background: var(--beige); border: var(--border); box-shadow: var(--shadow-sm);
+}
 .r-num { font-weight: 700; white-space: nowrap; }
-.pips { display: flex; gap: 6px; }
-.pips span { width: 22px; height: 22px; border: var(--border); background: #fff; }
+.pips { display: flex; gap: 5px; }
+.pips span { width: 18px; height: 18px; border: 2px solid #000; background: #fff; }
 .pips .now { background: var(--accent); }
 .pips .right { background: var(--glow); }
 .pips .wrong { background: var(--coral); }
 
-.r-body { display: grid; gap: 16px; }
-.item { display: flex; align-items: center; gap: 14px; }
-.item-art { flex: none; padding: 4px; background: #fff; border: var(--border); box-shadow: var(--shadow-sm); }
-.item-art canvas { width: 64px; height: 64px; }
-.year { display: inline-block; padding: 1px 8px; margin-bottom: 4px; font-weight: 800; background: var(--ink); color: #fff; }
-.item h2 { font-size: clamp(1.4rem, 4.4vw, 2.2rem); outline: none; }
+.bay { align-self: center; display: flex; flex-direction: column; align-items: center; width: min(100%, 540px); }
+.product { width: calc(var(--p) * 32px); height: calc(var(--p) * 32px); margin-bottom: calc(var(--gap, 0) * var(--p) * -1px); }
+.product canvas { width: 100%; height: 100%; image-rendering: pixelated; }
+.product.drop { animation: drop .45s cubic-bezier(.3, 1.4, .6, 1); }
+@keyframes drop { from { transform: translateY(-40px); opacity: 0; } 60% { opacity: 1; } to { transform: none; } }
 
-.tags { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.tag {
-  position: relative; display: flex; flex-direction: column; gap: 2px; padding: 10px 14px 12px 34px;
-  background: #fff; border: var(--border); box-shadow: var(--shadow-sm);
+/* The shelf-edge ticket, clipped into the shelf's price channel. */
+.ticket {
+  position: relative; width: 100%; margin-top: calc(var(--s) * 4px);
+  padding: 6px 12px 8px; color: var(--tag-ink); background: var(--tag); border: 2px solid #000;
 }
-.tag::before { /* the tag's string hole */
-  content: ""; position: absolute; left: 10px; top: 50%; width: 12px; height: 12px; margin-top: -6px;
-  background: var(--paper); border: 2px solid #000;
-}
-.tag.infl { background: var(--beige); }
-.tag-label { font-size: .85rem; font-weight: 500; color: var(--ink-soft); }
-.tag b { font-weight: 800; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.t-name { font-size: clamp(1.05rem, 3.2vw, 1.35rem); font-weight: 700; line-height: 1.15; margin: 0 0 6px; outline: none;
+  padding-bottom: 6px; border-bottom: 2px dashed rgba(42, 38, 34, .45); }
+.t-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.t-infl { padding-left: 12px; border-left: 2px solid var(--tag-ink); }
+.t-label { display: block; font-size: .8rem; font-weight: 500; line-height: 1.2; }
+.ticket b { display: block; font-weight: 800; font-size: clamp(1.6rem, 5.4vw, 2.5rem); line-height: 1.05; font-variant-numeric: tabular-nums; }
 
-.ask { margin: 0 0 10px; font-weight: 700; font-size: 1.15rem; }
-.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.choice { min-height: 64px; font-size: 1.35rem; }
+/* Today's price: a pricing-gun sticker slapped over the corner of the ticket. */
+.sticker {
+  position: absolute; right: -6px; top: -14px; padding: 3px 10px 4px; text-align: center; transform: rotate(-5deg);
+  background: var(--gun); color: #000; border: 2px solid #000; box-shadow: 2px 2px 0 rgba(0, 0, 0, .35);
+}
+.sticker[hidden] { display: block !important; visibility: hidden; } /* laid out while hidden, so the gun can aim at it */
+.sticker span { display: block; font-size: .72rem; font-weight: 700; line-height: 1.1; }
+.sticker b { font-size: clamp(1.3rem, 4.4vw, 1.9rem); }
+.sticker.slap { animation: slap .22s ease-out; }
+@keyframes slap { from { transform: rotate(-5deg) scale(1.5); opacity: 0; } to { transform: rotate(-5deg) scale(1); opacity: 1; } }
+
+.counter { width: min(100%, 540px); align-self: end; display: grid; }
+/* The buttons and the shelf talker share one cell, so the shelf doesn't jump when the talker appears. */
+.counter > * { grid-area: 1 / 1; align-self: end; }
+.counter > [hidden] { display: block !important; visibility: hidden; }
+.choose { padding: 10px 12px 12px; background: var(--beige); border: var(--border); box-shadow: var(--shadow-sm); }
+.ask { margin: 0 0 8px; font-weight: 700; font-size: 1.1rem; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.choice { min-height: 60px; font-size: 1.3rem; }
 .choice.more { background: var(--sky); }
 .choice.less { background: var(--grape); }
 
-.reveal { padding: 12px 14px 14px; background: #fff; border: var(--border); box-shadow: var(--shadow); }
-.verdict { display: inline-block; margin: 0 0 6px; padding: 2px 10px; font-weight: 800; font-size: 1.3rem; border: 2px solid #000; }
+/* The shelf talker: a card that hangs off the shelf with the verdict and the joke. */
+.reveal { padding: 10px 14px 14px; color: var(--tag-ink); background: var(--talker); border: var(--border); box-shadow: var(--shadow-sm); }
+.verdict { display: inline-block; margin: 0 0 6px; padding: 2px 10px; font-weight: 800; font-size: 1.25rem; color: #000; border: 2px solid #000; }
 .was-right .verdict { background: var(--glow); }
 .was-wrong .verdict { background: var(--coral); }
-.real { margin: 0 0 4px; font-size: 1.1rem; }
-.real b { font-weight: 800; font-size: 1.3rem; }
+.real { margin: 0 0 4px; font-size: 1.05rem; }
+.real b { font-weight: 800; font-size: 1.2rem; }
 .joke { margin: 0 0 12px; font-weight: 500; font-style: italic; }
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.motion) .product.drop, body:not(.motion) .sticker.slap { animation: none; }
+}
 
 /* ---- End ---- */
 .e-top { display: grid; grid-template-columns: auto 1fr; gap: 16px 32px; align-items: center; margin-bottom: 20px; }
@@ -93,10 +129,10 @@
 
 /* ---- Phones held upright ---- */
 @media (max-width: 560px) {
-  .tags { gap: 10px; }
-  .tag { padding: 8px 10px 10px 28px; }
-  .tag::before { left: 7px; width: 10px; height: 10px; margin-top: -5px; }
-  .item-art canvas { width: 48px; height: 48px; }
+  .ticket { padding: 5px 10px 7px; }
+  .t-prices { gap: 8px; }
+  .t-infl { padding-left: 8px; }
+  .choice { min-height: 54px; }
   .e-top { grid-template-columns: 1fr; }
   .stats dd { font-size: 1.25rem; }
 }
@@ -110,25 +146,27 @@
   .how li::before { width: 24px; height: 24px; left: 6px; }
   .kicker { margin-bottom: 2px; font-size: .85rem; }
 
-  .r-top { margin-bottom: 6px; }
-  .pips span { width: 16px; height: 16px; border-width: 2px; }
-  .r-body { grid-template-columns: minmax(0, 1fr) minmax(250px, 40%); gap: 8px 16px; align-items: start; }
-  .item { grid-column: 1; gap: 10px; }
-  .item-art { padding: 2px; box-shadow: none; }
-  .item-art canvas { width: 32px; height: 32px; }
-  .year { font-size: .8rem; margin-bottom: 1px; }
-  .item h2 { font-size: 1.15rem; }
-  .tags { grid-column: 1; gap: 10px; }
-  .tag { padding: 4px 10px 6px 28px; }
-  .tag::before { left: 7px; width: 10px; height: 10px; margin-top: -5px; }
-  .tag-label { font-size: .75rem; }
-  .tag b { font-size: 1.5rem; }
-  .choose, .reveal { grid-column: 2; grid-row: 1 / span 2; }
+  /* Shop: shelf on the left, the buttons (or the shelf talker) on the right. */
+  .shop { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(240px, 40%); grid-template-rows: auto 1fr;
+    justify-items: stretch; align-items: start; gap: 6px 16px; padding-top: calc(var(--s) * 7px + 2px); padding-bottom: 10px; }
+  .hud { grid-column: 1; padding: 1px 8px; gap: 8px; box-shadow: none; }
+  .r-num { font-size: .85rem; }
+  .pips span { width: 13px; height: 13px; }
+  .bay { grid-column: 1; grid-row: 2; align-self: start; justify-self: center; flex-direction: row; align-items: flex-end; gap: 12px; width: 100%; }
+  .product { flex: none; }
+  .ticket { margin-top: 0; padding: 3px 8px 5px; }
+  .t-name { font-size: .95rem; margin-bottom: 3px; padding-bottom: 3px; }
+  .t-label { font-size: .68rem; }
+  .ticket b { font-size: 1.35rem; }
+  .sticker { top: -12px; padding: 1px 7px 2px; }
+  .sticker b { font-size: 1.15rem; }
+  .counter { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 100%; }
+  .choose { padding: 6px 8px 8px; }
   .ask { font-size: .95rem; margin-bottom: 6px; }
   .choices { grid-template-columns: 1fr; gap: 8px; }
   .choice { min-height: 44px; font-size: 1.1rem; }
-  /* Verdict and Next share the top line so the whole reveal fits beside the price tags. */
-  .reveal { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; padding: 6px 10px 8px; box-shadow: var(--shadow-sm); }
+  /* Verdict and Next share the top line so the whole shelf talker fits beside the shelf. */
+  .reveal, .counter > .reveal[hidden] { display: grid !important; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; padding: 6px 10px 8px; }
   .verdict { font-size: 1rem; margin: 0; justify-self: start; }
   .reveal .btn { grid-column: 2; grid-row: 1; min-height: 34px; padding: .25em .8em; font-size: .95rem; }
   .real, .joke { grid-column: 1 / -1; }

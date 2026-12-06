@@ -65,23 +65,25 @@
     </section>
 
     <!-- A round -->
-    <section class="screen" id="round" hidden>
-      <div class="r-top">
+    <!-- The round is a world of its own: a 90s corner shop (js/shop.js draws it on #shop-bg around this HTML). -->
+    <section class="screen shop" id="round" hidden>
+      <canvas id="shop-bg" aria-hidden="true"></canvas>
+      <div class="hud">
         <span class="r-num" id="r-num">Round 1 of 5</span>
         <span class="pips" id="pips" aria-hidden="true"></span>
       </div>
-      <div class="r-body">
-        <div class="item">
-          <span class="item-art" id="item-art"></span>
-          <div>
-            <span class="year" id="item-year">1999</span>
-            <h2 id="item-name" tabindex="-1"></h2>
+      <div class="bay">
+        <div class="product" id="product"></div>
+        <div class="ticket" id="ticket">
+          <h2 class="t-name" id="item-name" tabindex="-1"></h2>
+          <div class="t-prices">
+            <div class="t-then"><span class="t-label" id="then-label">Then</span><b id="then-price"></b></div>
+            <div class="t-infl"><span class="t-label" id="infl-label">With inflation alone</span><b id="infl-price"></b></div>
           </div>
+          <div class="sticker" id="sticker" hidden><span>Today</span><b id="sticker-price"></b></div>
         </div>
-        <div class="tags">
-          <div class="tag then"><span class="tag-label" id="then-label">Then</span><b id="then-price"></b></div>
-          <div class="tag infl"><span class="tag-label" id="infl-label">With inflation alone</span><b id="infl-price"></b></div>
-        </div>
+      </div>
+      <div class="counter">
         <div class="choose" id="choose">
           <p class="ask" id="ask">Today it really costs…</p>
           <div class="choices">
@@ -96,6 +98,7 @@
           <button type="button" class="btn primary" id="next-btn">Next ▶</button>
         </div>
       </div>
+      <canvas class="gun" id="gun" hidden aria-hidden="true"></canvas>
     </section>
 
     <!-- End of a puzzle -->
@@ -144,6 +147,7 @@
   <script src="js/items.js"></script>
   <script src="js/schedule.js"></script>
   <script src="js/audio.js"></script>
+  <script src="js/shop.js"></script>
   <script src="js/game.js"></script>
   <script src="https://memoryleakgames.com/brand/arcade-bar.js" defer></script>
   <script src="https://memoryleakgames.com/brand/home-screen-tip.js" defer></script>
