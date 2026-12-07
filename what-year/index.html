@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>What Year Is This Room? · MemoryLeak Daily</title>
+  <meta name="description" content="One old photo, one year. Find the newest thing in the room in four tries. A new room every day from MemoryLeak Games.">
+  <meta name="theme-color" content="#FF8A2B">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="What Year?">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png">
+
+  <link rel="canonical" href="https://memoryleakgames.com/daily/what-year/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://memoryleakgames.com/daily/what-year/">
+  <meta property="og:title" content="What Year Is This Room? · MemoryLeak Daily">
+  <meta property="og:description" content="One old photo, one year, four tries. New room every day.">
+  <meta property="og:image" content="https://memoryleakgames.com/daily/images/what-year-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What Year Is This Room? A flash photo of an old room with a smudged orange date stamp.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Year Is This Room? · MemoryLeak Daily">
+  <meta name="twitter:description" content="One old photo, one year, four tries. New room every day.">
+  <meta name="twitter:image" content="https://memoryleakgames.com/daily/images/what-year-card.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/daily.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <header class="daily-head">
+    <a class="daily-brand" href="../">
+      <span id="head-icon"></span>
+      <span><b>What Year Is This Room?</b><small>MemoryLeak Daily</small></span>
+    </a>
+    <div class="head-buttons"><button type="button" class="icon-btn mute">🔊</button></div>
+  </header>
+
+  <main id="app">
+    <section class="screen" id="start">
+      <p class="kicker" id="s-kicker"></p>
+      <h1>What Year Is This Room?</h1>
+      <p class="dek">You found an old photo. The date stamp is smudged.</p>
+      <ol class="how" id="how">
+        <li>The photo was taken the year the <b>newest thing</b> in it came out in the US. Old stuff can be anywhere, because nobody throws anything away.</li>
+        <li>Tap things to see what they are, then set the date stamp. If it has no name, it doesn't count.</li>
+        <li>Four tries, no clock. Each miss puts a year on one thing in the room.</li>
+      </ol>
+      <div class="row">
+        <button type="button" class="btn primary" id="play-btn">Open today's photo ▶</button>
+        <a class="btn primary" id="hub-btn" href="../" hidden>More from MemoryLeak Daily ▶</a>
+        <button type="button" class="btn small" id="s-archive-btn">Archive</button>
+      </div>
+      <p class="fine" id="s-note"></p>
+    </section>
+
+    <!-- The room is a world of its own: a full-screen flash photo (js/photo.js). -->
+    <section class="screen" id="room" hidden>
+      <div class="hud">
+        <button type="button" id="r-back-btn" aria-label="Back to the start screen">◀</button>
+        <b id="r-num"></b><span id="r-try"></span><span class="r-seen" id="r-seen"></span>
+        <button type="button" class="mute">🔊</button>
+      </div>
+      <div class="stage" id="stage">
+        <div class="backdrop" id="backdrop"></div>
+        <div class="layer" id="layer"><img id="photo" alt="A flash photo of a room full of things from different years" draggable="false"></div>
+        <p class="failed-note">The photo didn't load. Check your connection and reload the page.</p>
+        <div class="stamp smudged" id="stamp"></div>
+        <ul class="guesses" id="guesses" aria-label="Your guesses"></ul>
+        <div class="zoom"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button></div>
+      </div>
+      <div class="dock" id="dock">
+        <div id="ask">
+          <p class="say" id="say" aria-live="polite"></p>
+          <div class="controls">
+            <button type="button" class="btn step" id="down" aria-label="One year earlier">−</button>
+            <div class="slide"><input type="range" id="year" min="1980" max="2015" step="1" value="1998" aria-label="Year"><div aria-hidden="true"><span id="lo">1980</span><span id="hi">2015</span></div></div>
+            <button type="button" class="btn step" id="up" aria-label="One year later">+</button>
+            <button type="button" class="btn primary" id="stamp-btn">Stamp 1998</button>
+          </div>
+        </div>
+        <div class="reveal" id="reveal" hidden aria-live="polite">
+          <p class="verdict" id="verdict"></p>
+          <p id="newest"></p>
+          <p class="joke" id="joke"></p>
+          <button type="button" class="btn primary" id="next-btn">See my result ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="end" hidden>
+      <div class="e-top">
+        <div>
+          <p class="kicker" id="e-kicker"></p>
+          <p class="big" id="e-big"></p>
+          <p class="rank" id="e-rank"></p>
+          <p class="grid" id="e-grid" aria-hidden="true"></p>
+          <div class="row">
+            <button type="button" class="btn primary" id="share-btn">Share ▶</button>
+            <button type="button" class="btn small" id="e-archive-btn">Archive</button>
+          </div>
+          <p class="status" id="share-status" aria-live="polite"></p>
+          <textarea class="share-text" id="share-text" rows="4" readonly hidden aria-label="Your result to copy"></textarea>
+          <p class="e-note" id="e-note"></p>
+        </div>
+        <figure class="print"><img id="e-photo" alt="Today's room"><figcaption id="e-year"></figcaption></figure>
+      </div>
+      <h2 class="sub">Everything in the room, newest first</h2>
+      <ol class="recap" id="recap"></ol>
+      <h2 class="sub">Your stats</h2>
+      <dl class="stats" id="stats"></dl>
+      <div class="spread" id="spread" aria-label="How many tries you took"></div>
+      <p class="fine">Saved on this device only. <a href="../">More from MemoryLeak Daily</a></p>
+    </section>
+
+    <section class="screen" id="archive" hidden>
+      <div class="a-top"><h2>Archive</h2><button type="button" class="btn small" id="a-back-btn">Back</button></div>
+      <p class="fine">Every room so far. Archive plays are saved, but don't change your streak.</p>
+      <ol class="a-list" id="a-list"></ol>
+    </section>
+  </main>
+
+  <footer class="foot">Years are when things reached the US, or first went on sale anywhere if that is all the records say. <a href="https://memoryleakgames.com/">MemoryLeak Games</a></footer>
+
+  <script src="../shared/daily.js"></script>
+  <script src="../shared/sprites.js"></script>
+  <script src="js/launch.js"></script>
+  <script src="js/props.js"></script>
+  <script src="js/rooms.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/photo.js"></script>
+  <script src="js/game.js"></script>
+  <script src="https://memoryleakgames.com/brand/arcade-bar.js" defer></script>
+  <script src="https://memoryleakgames.com/brand/home-screen-tip.js" defer></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4a791e67596e4e0abd8a92e2fd5c1e85"}'></script>
+</body>
+</html>

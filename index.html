@@ -51,6 +51,9 @@
     .game .state span:last-child { padding: 2px 10px; background: var(--accent); border: 2px solid #000; }
     .game.soon { background: var(--beige); box-shadow: var(--shadow-sm); }
     .game.soon .art { background: #fff; }
+    .game.soon .state span:last-child { background: none; border: 0; padding: 0; }
+    #room-card { --accent: #FF8A2B; }
+    .done { margin: 20px 0 0; font-weight: 700; }
     .note { max-width: 640px; margin-top: 28px; }
     @media (max-height: 480px) and (min-width: 500px) {
       .hub h1 { font-size: 1.8rem; }
@@ -81,13 +84,15 @@
         <p>Five prices from back then. Did they beat inflation?</p>
         <div class="state"><span id="tvn-streak">About a minute</span><span id="tvn-state">Play ▶</span></div>
       </a>
-      <div class="game soon" aria-label="Coming later: What Year Is This Room?">
+      <!-- Becomes a link on launch day (what-year/js/launch.js has the date). -->
+      <a class="game soon" id="room-card">
         <span class="art" id="room-art"></span>
         <h2>What Year Is This Room?</h2>
         <p>One room, one year. How close can you get?</p>
-        <div class="state"><span>Coming later</span></div>
-      </div>
+        <div class="state"><span id="room-streak">Coming soon</span><span id="room-state"></span></div>
+      </a>
     </div>
+    <p class="done" id="all-done" hidden>That's both done. Go and look out of a window, like it's 1994.</p>
     <p class="fine note">New puzzles appear at midnight, your time. Scores and streaks are saved on this device only.
       No reminders, no nagging: miss a day and nothing bad happens.</p>
   </main>
@@ -96,6 +101,7 @@
 
   <script src="shared/daily.js"></script>
   <script src="shared/sprites.js"></script>
+  <script src="what-year/js/launch.js"></script>
   <script>
     (function () {
       "use strict";
@@ -103,12 +109,23 @@
       const TVN_LAUNCH = D.LAUNCH["then-vs-now"];
       document.getElementById("head-icon").appendChild(D.spriteCanvas("tag", 1));
       document.getElementById("tvn-art").appendChild(D.spriteCanvas("tag", 1));
-      document.getElementById("room-art").appendChild(D.spriteCanvas("home", 1));
+      document.getElementById("room-art").appendChild(D.spriteCanvas("snapshot", 1));
       document.getElementById("head-date").textContent = D.prettyDate(D.today());
       const num = D.puzzleNumber(TVN_LAUNCH), n = Math.max(1, num);
       const res = D.result("then-vs-now", n, num >= 1), st = D.stats("then-vs-now", n, 5);
       document.getElementById("tvn-state").textContent = res ? "Today: " + res.s + "/5 ✓" : "Play #" + n + " ▶";
       if (st.current > 1) document.getElementById("tvn-streak").textContent = "Streak: " + st.current + " days";
+
+      // What Year Is This Room?: its own launch date and numbers. Until then the card is just a notice.
+      const W = window.WYR, card = document.getElementById("room-card"), rn = D.puzzleNumber(W.LAUNCH);
+      if (rn < 1) { document.getElementById("room-streak").textContent = "First room: " + D.prettyDate(W.LAUNCH); return; }
+      const rres = D.result(W.GAME, rn, true), rst = D.stats(W.GAME, rn, W.TRIES);
+      card.href = "what-year/"; card.classList.remove("soon");
+      document.getElementById("room-state").textContent = rres ? "Today: " + W.resultText(rres).toLowerCase() + " ✓" : "Open #" + rn + " ▶";
+      document.getElementById("room-streak").textContent = rst.current > 1 ? "Streak: " + rst.current + " days" : "A few minutes";
+      // Whichever you haven't played today comes first.
+      if (res && !rres) card.parentNode.insertBefore(card, card.parentNode.firstChild);
+      document.getElementById("all-done").hidden = !(res && rres);
     })();
   </script>
   <script src="https://memoryleakgames.com/brand/arcade-bar.js" defer></script>

@@ -42,3 +42,21 @@ Full design doc: https://claude.ai/artifact/WJwJzTb2rX3C5Fp6xhacqh. This is the 
 
 ## Not in the first version
 Global stats, leaderboards, accounts, cross-device streaks, the second Daily game.
+
+# MemoryLeak Daily: What Year Is This Room? – design (approved 6 Dec 2026)
+
+Full design doc: https://claude.ai/artifact/8YeqLf1gM6Su5oTirVedni. This is the short version kept with the code.
+
+*One old photo. The date stamp is smudged. What year is it?*
+
+- The photo was taken the year the **newest thing** in it came out. Older things can be in any room. Years 1980 to 2015;
+  bedrooms, living rooms, kitchens and offices. Only things you can tap count, and names never give a year.
+- Drag, pinch or scroll to look around; tap a thing for its name. Set the orange date stamp and stamp it. 4 tries, no clock.
+- A miss says earlier or later and how close, and puts a year on one older thing: an old one first, then nearer the
+  answer (the last clue is the second newest). At the end everything gets its year and the newest is circled, with a joke.
+- 🟩 right year, 🟨 1–2 out, 🟧 3–5 out, 🟥 6+ out. Share text never gives the year or the room.
+- Room #1 is Fri 1 Jan 2027, with its own numbers. Nothing is playable before then: no preview. 60 rooms at launch.
+- Playing that day counts for the streak, right or wrong. Archive plays never change it. No reminders.
+- Look: the room is a full-screen flash snapshot (modelled and rendered in Blender, then faded and grained). Menus,
+  results and archive keep the studio look with date-stamp orange #FF8A2B.
+- Hub: two equal cards with their own streaks, the one not played today first, and a small joke when both are done.

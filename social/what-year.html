@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--
+  Source for What Year Is This Room?'s pictures. tools/make_images.py renders it with headless Edge:
+    (none)   images/what-year-card.jpg (1200x630 link preview)    ?c=home  images/what-year-home.webp (1200x675 home page picture)
+  what-year-room.webp is a room made only for these pictures (python tools/rooms/make_rooms.py --card), never a puzzle.
+-->
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../what-year/css/game.css">
+<style>
+  html, body { margin: 0; overflow: hidden; }
+  body { position: relative; width: 1200px; height: 630px; font-family: Rubik, system-ui, sans-serif; color: #000; background: #14100D url(what-year-room.webp) center 60% / cover; }
+  body.home { height: 675px; }
+  .plate { position: absolute; left: 48px; top: 44px; padding: 14px 26px 18px; background: #FAF7F0; border: 6px solid #000; box-shadow: 10px 10px 0 #000; }
+  h1 { margin: 0; font-weight: 800; font-size: 68px; line-height: 1; letter-spacing: -1px; }
+  p { margin: 8px 0 0; font-size: 32px; font-weight: 500; line-height: 1.2; }
+  .stamp { right: 0; bottom: 0; width: 210px; padding: 0 44px 36px 0; }
+  .stamp.smudged { filter: blur(10px) drop-shadow(0 0 8px #FF4A00); }
+</style></head>
+<body>
+  <div class="plate"><h1>What Year Is This Room?</h1><p>One old photo. Four tries. New room every day.</p></div>
+  <div class="stamp" id="stamp"></div>
+<script src="../what-year/js/photo.js"></script>
+<script>
+  if (location.search.indexOf("home") > 0) document.body.classList.add("home");
+  WYR.photo.digits(document.getElementById("stamp"), null);
+</script>
+</body></html>

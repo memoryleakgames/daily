@@ -2,8 +2,9 @@
 
   images/then-vs-now-card.png and images/daily-card.png (1200x630 link previews),
   images/home-card.png (1200x675, for the home page's game card),
+  images/what-year-card.jpg (1200x630) and images/what-year-home.webp (1200x675) for What Year Is This Room?,
   icons/icon-512|192|180.png (home screen) and icons/icon-32.png (favicon).
-Sources: social/card.html and tools/icon.html. Run it again after changing either, or the tag sprite.
+Sources: social/card.html, social/what-year.html and tools/icon.html. `--what-year` renders only that game's two (needs Pillow). Run it again after changing either, or the tag sprite.
 """
 import subprocess
 import sys
@@ -33,9 +34,22 @@ def shot(page, query, out, w, h, transparent=False):
     print("  wrote", out.relative_to(ROOT))
 
 
+def what_year():
+    from PIL import Image
+    for query, name, h in (("", "what-year-card.jpg", 630), ("c=home", "what-year-home.webp", 675)):
+        png = ROOT / "images" / "tmp.png"
+        shot("social/what-year.html", query, png, 1200, h)
+        with Image.open(png) as im:
+            im.convert("RGB").save(ROOT / "images" / name, quality=85)
+        png.unlink()
+
+
 def main():
     if not EDGE.exists():
         sys.exit("Edge not found.")
+    what_year()
+    if "--what-year" in sys.argv:
+        return
     shot("social/card.html", "c=tvn", ROOT / "images" / "then-vs-now-card.png", 1200, 630)
     shot("social/card.html", "c=hub", ROOT / "images" / "daily-card.png", 1200, 630)
     shot("social/card.html", "c=home", ROOT / "images" / "home-card.png", 1200, 675)
