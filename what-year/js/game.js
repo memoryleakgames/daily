@@ -27,7 +27,7 @@
   function rank(guesses, year) {
     if (guesses[guesses.length - 1] === year) return ["Carbon-dated it", "Keeper of the attic", "Garage sale regular", "Got there before the batteries died"][guesses.length - 1];
     const d = closest(guesses, year);
-    return d <= 2 ? "Close enough for a photo album" : d <= 5 ? "Right decade, wrong haircut" : "Time traveller without a map";
+    return d <= 2 ? "Close enough for a photo album" : d <= 5 ? "Right decade, wrong haircut" : "Time traveler without a map";
   }
 
   /* ---- Rooms ---- */
@@ -71,7 +71,7 @@
       notes.push("The film is being developed. The first room arrives on " + D.prettyDate(W.LAUNCH) + ".");
     } else {
       $("s-kicker").textContent = "Room #" + todayN + " · " + D.prettyDate(today);
-      $("play-btn").textContent = ready && getResult(todayN) ? "See today's result ▶" : guessesSoFar(todayN).length ? "Carry on ▶" : "Open today's photo ▶";
+      $("play-btn").textContent = ready && getResult(todayN) ? "See today's result ▶" : guessesSoFar(todayN).length ? "Keep going ▶" : "Open today's photo ▶";
       const st = D.stats(GAME, todayN, TRIES);
       if (!ready) notes.push("We've used up the film. New rooms are on their way; the archive is open.");
       if (st.current > 1) notes.push("Streak: " + st.current + " days in a row.");
@@ -93,7 +93,7 @@
     $("room").classList.remove("over"); $("ask").hidden = false; $("reveal").hidden = true;
     state.guesses.forEach(function (g, i) { const c = clue(state, i); see(c.id); W.photo.tag(c.id, c.year, "dated"); });
     limits(); hud(); pick();
-    say(state.guesses.length ? "Carry on where you left off." : "The newest thing in here gives the year. Drag to look around, tap things to name them.");
+    say(state.guesses.length ? "Pick up where you left off." : "The newest thing in here gives the year. Drag to look around, tap things to name them.");
     W.sound.shutter();
     W.photo.resize();
   }

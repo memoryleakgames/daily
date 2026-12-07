@@ -17,7 +17,7 @@ Full design doc: https://claude.ai/artifact/WJwJzTb2rX3C5Fp6xhacqh. This is the 
   a script from the item list. Launch with 90 days; top up a quarter at a time.
 
 ## Content
-- US dollars and US sources; studio spelling. About 75–100 items, each priced in several years (mostly 1985–2010) so an
+- US dollars, US sources and American English. About 75–100 items, each priced in several years (mostly 1985–2010) so an
   item can return with a different year. Claude drafts items, prices, sources and jokes; the owner reviews all writing;
   every price is fact-checked against its source before launch.
 

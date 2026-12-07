@@ -89,7 +89,7 @@
       notes.push("We're printing new price tags. Today's puzzle isn't ready yet; the archive is.");
     } else {
       $("play-btn").hidden = false;
-      $("play-btn").textContent = done ? "See today's result ▶" : (picksSoFar(todayN).length ? "Carry on ▶" : "Play today's puzzle ▶");
+      $("play-btn").textContent = done ? "See today's result ▶" : (picksSoFar(todayN).length ? "Keep going ▶" : "Play today's puzzle ▶");
     }
     if (st.current > 1) notes.push("Streak: " + st.current + " days in a row.");
     if (preview) notes.push("Preview: puzzle #1 goes live on " + D.prettyDate(LAUNCH) + ".");
