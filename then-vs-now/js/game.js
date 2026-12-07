@@ -56,9 +56,20 @@
     return pct + "% " + (r.ans === "more" ? "more" : "less") + " than inflation alone.";
   }
 
+  /* ---- Saved results ---- */
+  // Is n today's puzzle, with the game launched? Only these plays count toward a streak.
+  function isLive(n) { return n === todayN && !preview; }
+  function getResult(n) { return D.result(GAME, n, isLive(n)); }
+
   /* ---- Saved progress (so a reload mid-puzzle doesn't give a second go) ---- */
   function getProgress() { try { return JSON.parse(localStorage.getItem(PROGRESS) || "null"); } catch (e) { return null; } }
   function setProgress(p) { try { if (p) localStorage.setItem(PROGRESS, JSON.stringify(p)); else localStorage.removeItem(PROGRESS); } catch (e) { /* ignore */ } }
+
+  // Picks so far for puzzle n. Today's live puzzle never carries on from picks made in the pre-launch preview.
+  function picksSoFar(n) {
+    const p = getProgress();
+    return p && p.n === n && (p.on || !isLive(n)) ? p.r.slice(0, ROUNDS) : [];
+  }
 
   /* ---- Screens ---- */
   function show(id) {
@@ -68,7 +79,7 @@
   }
 
   function startScreen() {
-    const done = D.result(GAME, todayN);
+    const done = getResult(todayN);
     $("s-kicker").textContent = "Puzzle #" + todayN + " · " + D.prettyDate(preview ? today : D.puzzleDate(LAUNCH, todayN)) + (preview ? " · Preview" : "");
     $("head-num").textContent = "MemoryLeak Daily · #" + todayN;
     const st = D.stats(GAME, todayN, ROUNDS);
@@ -78,7 +89,7 @@
       notes.push("We're printing new price tags. Today's puzzle isn't ready yet; the archive is.");
     } else {
       $("play-btn").hidden = false;
-      $("play-btn").textContent = done ? "See today's result ▶" : (getProgress() && getProgress().n === todayN ? "Carry on ▶" : "Play today's puzzle ▶");
+      $("play-btn").textContent = done ? "See today's result ▶" : (picksSoFar(todayN).length ? "Carry on ▶" : "Play today's puzzle ▶");
     }
     if (st.current > 1) notes.push("Streak: " + st.current + " days in a row.");
     if (preview) notes.push("Preview: puzzle #1 goes live on " + D.prettyDate(LAUNCH) + ".");
@@ -87,12 +98,11 @@
   }
 
   function begin(n) {
-    const saved = D.result(GAME, n);
+    const saved = getResult(n);
     if (saved) return endScreen(n, saved.r);
     const rounds = puzzle(n);
     if (rounds.length !== ROUNDS) return startScreen();
-    const prog = getProgress();
-    const picks = prog && prog.n === n ? prog.r.slice(0, ROUNDS) : [];
+    const picks = picksSoFar(n);
     state = { n: n, rounds: rounds, picks: picks, i: picks.length, revealed: false };
     $("head-num").textContent = "MemoryLeak Daily · #" + n;
     if (state.i >= ROUNDS) return finish();
@@ -160,7 +170,7 @@
     const ok = pick === r.ans;
     state.revealed = true;
     state.picks.push(ok ? 1 : 0);
-    setProgress({ n: state.n, r: state.picks });
+    setProgress({ n: state.n, r: state.picks, on: isLive(state.n) });
     $("choose").hidden = true;
     const today = r.now === 0 ? "Free" : money(r.now, r);
     $("sticker-price").textContent = today;
@@ -192,7 +202,7 @@
 
   function finish() {
     const n = state.n, score = state.picks.reduce(function (a, b) { return a + b; }, 0);
-    D.saveResult(GAME, n, score, state.picks, n === todayN && !preview);
+    D.saveResult(GAME, n, score, state.picks, isLive(n));
     setProgress(null);
     T.sound.done();
     endScreen(n, state.picks, true);
@@ -266,7 +276,7 @@
   function archiveScreen() {
     const list = $("a-list"); list.innerHTML = "";
     for (let n = lastN; n >= 1; n--) {
-      const res = D.result(GAME, n);
+      const res = getResult(n);
       const li = document.createElement("li");
       const b = document.createElement("button"); b.type = "button"; b.className = "a-item" + (res ? " done" : "");
       const t = document.createElement("span");

@@ -105,8 +105,8 @@
       document.getElementById("tvn-art").appendChild(D.spriteCanvas("tag", 1));
       document.getElementById("room-art").appendChild(D.spriteCanvas("home", 1));
       document.getElementById("head-date").textContent = D.prettyDate(D.today());
-      const n = Math.max(1, D.puzzleNumber(TVN_LAUNCH));
-      const res = D.result("then-vs-now", n), st = D.stats("then-vs-now", n, 5);
+      const num = D.puzzleNumber(TVN_LAUNCH), n = Math.max(1, num);
+      const res = D.result("then-vs-now", n, num >= 1), st = D.stats("then-vs-now", n, 5);
       document.getElementById("tvn-state").textContent = res ? "Today: " + res.s + "/5 ✓" : "Play #" + n + " ▶";
       if (st.current > 1) document.getElementById("tvn-streak").textContent = "Streak: " + st.current + " days";
     })();

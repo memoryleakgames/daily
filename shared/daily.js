@@ -58,11 +58,18 @@
   };
   D.saveResult = function (game, n, score, rounds, onDay) {
     const s = D.load(game);
-    if (!s.days[n]) s.days[n] = { s: score, r: rounds, on: !!onDay }; // first play of a puzzle is the one that counts
+    // The first play of a puzzle is the one that counts, except that a play on the day replaces a pre-launch preview.
+    const old = s.days[n];
+    if (!old || (onDay && !old.on)) s.days[n] = { s: score, r: rounds, on: !!onDay };
     store("mld." + game, s);
     return s;
   };
-  D.result = function (game, n) { return D.load(game).days[n] || null; };
+  // `live`: true when n is today's puzzle and the game has launched. A preview play (on: false) is then ignored,
+  // so people who tried the preview can still play puzzle #1 on launch day.
+  D.result = function (game, n, live) {
+    const r = D.load(game).days[n];
+    return r && (r.on || !live) ? r : null;
+  };
 
   // Stats for a game, as of puzzle number `today`.
   D.stats = function (game, today, maxScore) {
