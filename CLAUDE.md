@@ -26,6 +26,14 @@ player-facing copy and every price, generated from items.js on 4 Dec 2026): http
     animations don't count) and draws pegboard, shelves, stock (seeded per round), strip light and floor; plus the
     pricing gun (`TVN.gunAt`). Whole-step pixel scales: `--s` (shop) and `--p` (product), set by `TVN.shop.fit()`.
     The round is full-screen (`body.in-shop` hides the footer); every other screen keeps the studio look.
+- `what-year/` – the second game (/daily/what-year/). Classic scripts on `window.WYR`; load order daily, sprites, launch,
+  props, rooms, audio, photo, game. `js/launch.js` has its own launch date (1 Jan 2027; also used by the hub), no preview.
+  - `js/props.js` – ALL content: every prop's name, year, source and joke. Strict JSON between the `/*PROPS*/` markers.
+  - `js/rooms.js` and `rooms/N.webp` – generated. The answer is the newest prop's year. Never change a room once its day
+    has come, and never change a prop's year without checking every room it is in (`make_rooms.py --report`).
+  - `js/photo.js` – the pan-and-zoom photo, tap spots and date stamp. Console: `WYR.debug.reset()`.
+- `tools/rooms/` – plans and renders the rooms (Blender 4.5). CONTENT.md has the steps for adding more.
+- `social/what-year.html` – its link preview and home picture (`python tools/make_images.py --what-year`).
 - `tools/make_schedule.py` – builds/extends the schedule. Keeps every existing day; `--days N` extends to N;
   `--report` lists every round with its answer and gap; `--rebuild` starts over (only before launch).
 - `tools/make_images.py` – renders the link previews (`images/*-card.png`), the home page card (`images/home-card.png`,
