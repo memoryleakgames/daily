@@ -57,15 +57,18 @@ All content lives in `what-year/js/props.js`: 75 props, 56 with a joke (only tho
 - Checked 6 Dec 2026. Every prop has a `url` (nearly all Wikipedia pages) and a `basis` (what the year means). US release
   year where there is one. Single sources, so a second source is worth having before a year is argued about.
 - `soft` props have a fuzzier year and only appear in rooms at least 2 years newer, so they can't change an answer.
-- Thinner support: the folding scooter (2000: the page gives the company's founding year; that sales began then is
-  inferred). The lava lamp and desk balls use British first-sale years and are only ever clutter.
+- Thinner support: the Razor scooter (2000: the page gives the company's founding year; that sales began then is
+  inferred). The lava lamp and Newton's cradle use British first-sale years and are only ever clutter.
 - Left out because sources disagree or give no US date: singing fish, dancing flower, talking speaker, sleeved blanket,
   slim flip phone. Nothing decides 1988, 2008 or 2014 yet.
-- Names and jokes are drafts until the owner has reviewed them.
+- The Super Soaker is dated 1990, when it went on sale as the Power Drencher; it got its famous name in 1991.
+- Jokes are drafts until the owner has reviewed them.
 
 ## Adding rooms (first top-up due mid-February 2027; room #60 is 1 March)
 1. Add props to `props.js` (strict JSON between the markers) and model each one in `tools/rooms/props_*.py`.
-   No real brands, logos or characters, and not too close to one either.
+   Use the real product name and make the model look close to the real thing (owner's call, 6 Dec 2026). No logos or
+   brand names on the models, and no product names in the title, link previews or ads. If the model is a particular
+   product, the name and year must be that product's.
 2. In `tools/rooms`: `python make_rooms.py --days N`, then `--render` (Blender 4.5, about a minute a room).
 3. Look at every new photo: the deciding prop must be easy to see and nothing hidden. `--render 63` redoes room 63.
 4. Never change a room once its day has come.

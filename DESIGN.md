@@ -54,6 +54,7 @@ Full design doc: https://claude.ai/artifact/8YeqLf1gM6Su5oTirVedni. This is the 
 - Drag, pinch or scroll to look around; tap a thing for its name. Set the orange date stamp and stamp it. 4 tries, no clock.
 - A miss says earlier or later and how close, and puts a year on one older thing: an old one first, then nearer the
   answer (the last clue is the second newest). At the end everything gets its year and the newest is circled, with a joke.
+- Things go by their real product names and look close to the real thing, with no logos (owner's call, 6 Dec 2026).
 - 🟩 right year, 🟨 1–2 out, 🟧 3–5 out, 🟥 6+ out. Share text never gives the year or the room.
 - Room #1 is Fri 1 Jan 2027, with its own numbers. Nothing is playable before then: no preview. 60 rooms at launch.
 - Playing that day counts for the streak, right or wrong. Archive plays never change it. No reminders.

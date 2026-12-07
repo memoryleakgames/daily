@@ -151,7 +151,7 @@
     const c = clue(state, miss);
     see(c.id); W.photo.clearClass("looking"); W.photo.tag(c.id, c.year, "dated"); W.photo.show(c.id);
     say(g + " is " + (g < state.year ? "too early" : "too late") + (d <= 2 ? ", but only just." : d <= 5 ? ", but you're close." : ".") +
-      " Clue: " + c.name.charAt(0).toLowerCase() + c.name.slice(1) + ", " + c.year + ".");
+      " Clue: " + c.name + ", " + c.year + ".");
     W.sound.wrong();
     limits(); hud();
     setTimeout(function () { if (state && !state.over) pick(); }, 700);
@@ -169,7 +169,7 @@
     hud();
     $("verdict").textContent = won ? "Yes! " + state.year + "." : "It was " + state.year + ".";
     $("verdict").className = "verdict " + (won ? "right" : "wrong");
-    $("newest").textContent = "Newest thing: " + state.hero.name.charAt(0).toLowerCase() + state.hero.name.slice(1) + ".";
+    $("newest").textContent = "Newest thing: " + state.hero.name + ".";
     $("joke").textContent = state.hero.joke;
     $("room").classList.add("over"); $("ask").hidden = true; $("reveal").hidden = false;
     $("next-btn").focus({ preventScroll: true });
