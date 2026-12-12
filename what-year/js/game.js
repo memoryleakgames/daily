@@ -78,6 +78,7 @@
     }
     $("s-note").textContent = notes.join(" ");
     show("start");
+    ctl.land($("start"));
   }
 
   function begin(n) {
@@ -93,9 +94,12 @@
     $("room").classList.remove("over"); $("ask").hidden = false; $("reveal").hidden = true;
     state.guesses.forEach(function (g, i) { const c = clue(state, i); see(c.id); W.photo.tag(c.id, c.year, "dated"); });
     limits(); hud(); pick();
-    say(state.guesses.length ? "Pick up where you left off." : "The newest thing in here gives the year. Drag to look around, tap things to name them.");
+    say(state.guesses.length ? "Pick up where you left off." : "The newest thing in here gives the year. " + how());
     W.sound.shutter();
     W.photo.resize();
+    const first = W.photo.middle(), d = ctl.input.device();
+    first.setAttribute("data-ml-default", "");
+    if (d === "keyboard" || d === "pad") first.focus({ preventScroll: true });
   }
 
   // Narrow the slider to the years still possible from "earlier" and "later".
@@ -113,7 +117,11 @@
     $("stamp-btn").textContent = "Stamp " + y;
     W.photo.stamp(state.set ? y : null);
   }
-  function step(d) { state.set = true; $("year").value = +$("year").value + d; W.sound.tick(); pick(); }
+  function step(d) {
+    const r = $("year"), y = +r.value + d;
+    if (state.over || y < +r.min || y > +r.max) return;
+    state.set = true; r.value = y; W.sound.tick(); pick();
+  }
 
   function hud() {
     $("r-try").textContent = state.over ? "" : "Try " + (state.guesses.length + 1) + " of " + TRIES;
@@ -128,6 +136,12 @@
     });
   }
   function see(id) { state.seen[id] = true; W.photo.spot(id).classList.add("seen"); }
+  function how() {
+    const d = ctl.input.device();
+    if (d === "keyboard") return "Arrow keys move around, Enter names things.";
+    if (d === "pad") return "Move around with the stick, " + ctl.input.label("confirm") + " names things.";
+    return "Drag to look around, tap things to name them.";
+  }
   function say(t) { $("say").textContent = t; }
 
   function look(id) {
@@ -231,6 +245,7 @@
       row.append(b, bar); $("spread").appendChild(row);
     });
     show("end");
+    ctl.land($("end"));
   }
 
   function archiveScreen() {
@@ -244,6 +259,7 @@
       li.appendChild(b); list.appendChild(li);
     }
     show("archive");
+    ctl.land($("a-list"));
   }
 
   function share() {
@@ -260,7 +276,8 @@
   const tap = function (id, fn) { $(id).addEventListener("click", fn); };
   tap("play-btn", function () { begin(todayN); });
   ["s-archive-btn", "e-archive-btn"].forEach(function (b) { tap(b, function () { W.sound.click(); archiveScreen(); }); });
-  ["a-back-btn", "r-back-btn"].forEach(function (b) { tap(b, function () { W.sound.click(); startScreen(); }); });
+  tap("a-back-btn", function () { W.sound.click(); startScreen(); });
+  tap("menu-btn", function () { W.sound.click(); ctl.pause(); });
   tap("down", function () { step(-1); }); tap("up", function () { step(1); });
   tap("stamp-btn", guess);
   tap("zoom-in", function () { W.photo.zoom(1.5); }); tap("zoom-out", function () { W.photo.zoom(1 / 1.5); });
@@ -269,12 +286,48 @@
   $("year").addEventListener("input", function () { if (state) { state.set = true; W.sound.tick(); pick(); } });
   $("year").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); guess(); } });
 
-  document.querySelectorAll(".mute").forEach(function (m, i, all) {
-    const paint = function () {
-      all.forEach(function (b) { b.textContent = W.sound.muted ? "🔇" : "🔊"; b.setAttribute("aria-pressed", String(W.sound.muted)); b.setAttribute("aria-label", W.sound.muted ? "Sound off" : "Sound on"); });
-    };
-    m.addEventListener("click", function () { W.sound.setMuted(!W.sound.muted); paint(); W.sound.click(); });
-    paint();
+  /* ---- Keyboard and controllers (../shared/controls.js). Directions move between the things in the photo and the
+     date controls; the year, the stamp and the zoom also have buttons of their own, wherever you are. ---- */
+  const inRoom = function () { return !$("room").hidden; };
+  let nextStep = 0;
+  const ctl = D.controls({
+    actions: {
+      move: { keys: ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "KeyW", "KeyS", "KeyA", "KeyD"], pad: [12, 13, 14, 15], label: "Move between things", touch: "Drag to look around" },
+      confirm: { keys: ["Enter", "Space"], pad: [0], label: "See what it is", touch: "Tap it" },
+      prev: { keys: ["KeyQ"], pad: [4], label: "One year earlier", touch: "−" },
+      next: { keys: ["KeyE"], pad: [5], label: "One year later", touch: "+" },
+      stamp: { keys: ["KeyF"], pad: [3], label: "Stamp the year", touch: "Stamp" },
+      zoomIn: { keys: ["Equal", "NumpadAdd"], pad: [7], label: "Zoom in", touch: "Pinch" },
+      zoomOut: { keys: ["Minus", "NumpadSubtract"], pad: [6], label: "Zoom out", touch: "Pinch" }
+    },
+    help: "<p>You found an old photo. The date stamp is smudged.</p><ul>" +
+      "<li>The photo was taken the year the <b>newest thing</b> in it came out in the US. Old stuff can be anywhere, because nobody throws anything away.</li>" +
+      "<li>Look at things to see what they are, then set the date stamp. If it has no name, it doesn't count.</li>" +
+      "<li>Four tries, no clock. Each miss puts a year on one thing in the room.</li>" +
+      "<li>On a controller, the right stick slides the photo.</li></ul>",
+    table: ["move", "confirm", "prev", "next", "stamp", "zoomIn", "zoomOut", "pause", "help", "mute"],
+    sound: W.sound,
+    play: function () { return inRoom() ? $("room") : null; },
+    quit: startScreen, // guesses are saved, so "Keep going" carries on
+    back: function () { if ($("start").hidden) startScreen(); },
+    tick: function (io) {
+      if (!inRoom()) return;
+      const a = io.aim(), t = performance.now();
+      if (a.x || a.y) W.photo.pan(a.x * 14, a.y * 14);
+      if (io.held("zoomIn")) W.photo.zoom(1.03); else if (io.held("zoomOut")) W.photo.zoom(1 / 1.03);
+      const by = io.held("next") ? 1 : io.held("prev") ? -1 : 0;
+      if (io.hit("next") || io.hit("prev")) { step(by); nextStep = t + 400; } // then repeats while held
+      else if (by && t > nextStep) { step(by); nextStep = t + 90; }
+      if (io.hit("stamp") || (io.hit("confirm") && document.activeElement === $("year"))) guess();
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || !inRoom() || ctl.open()) return;
+    if (e.code === "KeyQ") step(-1);
+    else if (e.code === "KeyE") step(1);
+    else if (e.code === "Equal" || e.code === "NumpadAdd") W.photo.zoom(1.25);
+    else if (e.code === "Minus" || e.code === "NumpadSubtract") W.photo.zoom(1 / 1.25);
+    else if (e.code === "KeyF" && !e.repeat) guess();
   });
 
   // A tab left open overnight: move on to the new day, unless a room is open.

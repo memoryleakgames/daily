@@ -41,7 +41,7 @@
       <span><b>Then vs Now</b><small id="head-num">MemoryLeak Daily</small></span>
     </a>
     <div class="head-buttons">
-      <button type="button" class="icon-btn" id="mute-btn" aria-pressed="false" aria-label="Sound on">🔊</button>
+      <button type="button" class="icon-btn mute" aria-pressed="false" aria-label="Sound on">🔊</button>
     </div>
   </header>
 
@@ -60,6 +60,8 @@
       <div class="row">
         <button type="button" class="btn primary" id="play-btn">Play today's puzzle ▶</button>
         <button type="button" class="btn small" id="s-archive-btn">Archive</button>
+        <button type="button" class="btn small" data-ml-help>How to play</button>
+        <button type="button" class="btn small" data-ml-settings>Settings</button>
       </div>
       <p class="fine" id="s-note"></p>
     </section>
@@ -71,6 +73,7 @@
       <div class="hud">
         <span class="r-num" id="r-num">Round 1 of 5</span>
         <span class="pips" id="pips" aria-hidden="true"></span>
+        <button type="button" class="icon-btn" id="menu-btn" aria-label="Pause menu">☰</button>
       </div>
       <div class="bay">
         <div class="product" id="product"></div>
@@ -120,9 +123,9 @@
           <p class="e-note" id="e-note"></p>
         </div>
       </div>
-      <ol class="recap" id="recap"></ol>
+      <ol class="recap" id="recap" tabindex="0" aria-label="Today's five prices"></ol>
       <h2 class="sub">Your stats</h2>
-      <dl class="stats" id="stats"></dl>
+      <dl class="stats" id="stats" tabindex="0" aria-label="Your stats"></dl>
       <div class="spread" id="spread" aria-label="How your scores spread"></div>
       <p class="fine">Saved on this device only. <a href="../">More from MemoryLeak Daily</a></p>
     </section>
@@ -144,6 +147,9 @@
 
   <script src="../shared/daily.js"></script>
   <script src="../shared/sprites.js"></script>
+  <script src="../js/input.js"></script>
+  <script src="../js/menus.js"></script>
+  <script src="../shared/controls.js"></script>
   <script src="js/items.js"></script>
   <script src="js/schedule.js"></script>
   <script src="js/audio.js"></script>

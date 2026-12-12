@@ -21,8 +21,8 @@
 
   let section, cv, ctx, dpr = 1, seed = 1, tube = null, flickerTimer = 0;
   // Reduced motion: no gun swoop or flicker. ?motion in the address forces the animations on (for testing).
-  const reduced = !/[?&]motion(=|&|$)/.test(location.search) &&
-    !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const forced = /[?&]motion(=|&|$)/.test(location.search);
+  function reduced() { return !forced && !!window.ML && window.ML.input.settings.reducedMotion(); } // no ML on the picture pages
 
   function rng(n) { // small seeded random (mulberry32)
     let a = n >>> 0;
@@ -216,7 +216,7 @@
 
   function flicker() {
     clearTimeout(flickerTimer);
-    if (reduced) return;
+    if (reduced()) { flickerTimer = setTimeout(flicker, 15000); return; }
     flickerTimer = setTimeout(function () {
       if (section && !section.hidden && tube) {
         const blink = function (on) { box(tube.x, tube.y, tube.w, tube.h, on ? C.tube : C.tubeOff); };
@@ -252,7 +252,7 @@
   // Swoop the gun to `target` (an element), call onStamp as it fires, onDone when it has gone.
   T.gunAt = function (target, onStamp, onDone) {
     const gun = document.getElementById("gun");
-    if (reduced || !gun || !gun.animate) { onStamp(); onDone(); return; }
+    if (reduced() || !gun || !gun.animate) { onStamp(); onDone(); return; }
     const W = section.clientWidth, H = section.clientHeight;
     const s = T.shopScale(W, H).s + 1;
     drawGun(gun, s);

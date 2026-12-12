@@ -57,6 +57,8 @@
         <button type="button" class="btn primary" id="play-btn">Open today's photo ▶</button>
         <a class="btn primary" id="hub-btn" href="../" hidden>More from MemoryLeak Daily ▶</a>
         <button type="button" class="btn small" id="s-archive-btn">Archive</button>
+        <button type="button" class="btn small" data-ml-help>How to play</button>
+        <button type="button" class="btn small" data-ml-settings>Settings</button>
       </div>
       <p class="fine" id="s-note"></p>
     </section>
@@ -64,7 +66,7 @@
     <!-- The room is a world of its own: a full-screen flash photo (js/photo.js). -->
     <section class="screen" id="room" hidden>
       <div class="hud">
-        <button type="button" id="r-back-btn" aria-label="Back to the start screen">◀</button>
+        <button type="button" id="menu-btn" aria-label="Pause menu">☰</button>
         <b id="r-num"></b><span id="r-try"></span><span class="r-seen" id="r-seen"></span>
         <button type="button" class="mute">🔊</button>
       </div>
@@ -113,9 +115,9 @@
         <figure class="print"><img id="e-photo" alt="Today's room"><figcaption id="e-year"></figcaption></figure>
       </div>
       <h2 class="sub">Everything in the room, newest first</h2>
-      <ol class="recap" id="recap"></ol>
+      <ol class="recap" id="recap" tabindex="0" aria-label="Everything in the room"></ol>
       <h2 class="sub">Your stats</h2>
-      <dl class="stats" id="stats"></dl>
+      <dl class="stats" id="stats" tabindex="0" aria-label="Your stats"></dl>
       <div class="spread" id="spread" aria-label="How many tries you took"></div>
       <p class="fine">Saved on this device only. <a href="../">More from MemoryLeak Daily</a></p>
     </section>
@@ -131,6 +133,9 @@
 
   <script src="../shared/daily.js"></script>
   <script src="../shared/sprites.js"></script>
+  <script src="../js/input.js"></script>
+  <script src="../js/menus.js"></script>
+  <script src="../shared/controls.js"></script>
   <script src="js/launch.js"></script>
   <script src="js/props.js"></script>
   <script src="js/rooms.js"></script>

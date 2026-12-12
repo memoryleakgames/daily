@@ -53,6 +53,7 @@
     .game.soon .art { background: #fff; }
     .game.soon .state span:last-child { background: none; border: 0; padding: 0; }
     #room-card { --accent: #FF8A2B; }
+    .more { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
     .done { margin: 20px 0 0; font-weight: 700; }
     .note { max-width: 640px; margin-top: 28px; }
     @media (max-height: 480px) and (min-width: 500px) {
@@ -62,6 +63,7 @@
       .game .art canvas { width: 32px; height: 32px; }
       .game h2 { font-size: 1.2rem; }
       .game .state { margin-top: 4px; padding-top: 6px; }
+      .more { margin-top: 12px; }
       .note { margin-top: 14px; }
     }
   </style>
@@ -92,6 +94,10 @@
         <div class="state"><span id="room-streak">Coming soon</span><span id="room-state"></span></div>
       </a>
     </div>
+    <div class="more">
+      <button type="button" class="btn small" data-ml-help>How to play</button>
+      <button type="button" class="btn small" data-ml-settings>Settings</button>
+    </div>
     <p class="done" id="all-done" hidden>That's both done. Go and look out of a window, like it's 1994.</p>
     <p class="fine note">New puzzles appear at midnight, your time. Scores and streaks are saved on this device only.
       No reminders, no nagging: miss a day and nothing bad happens.</p>
@@ -101,8 +107,18 @@
 
   <script src="shared/daily.js"></script>
   <script src="shared/sprites.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/menus.js"></script>
+  <script src="shared/controls.js"></script>
   <script src="what-year/js/launch.js"></script>
   <script>
+    Daily.controls({
+      help: "<p>A new puzzle every day at midnight, your time.</p><ul>" +
+        "<li><b>Then vs Now:</b> five old prices. Does each thing really cost more or less today than inflation alone would make it?</li>" +
+        "<li><b>What Year Is This Room?</b> Find the newest thing in an old photo to work out the year. Opens January 1, 2027.</li>" +
+        "<li>Play on the day to build a streak. Miss one and nothing bad happens.</li></ul>",
+      table: ["move", "confirm", "pause", "help"]
+    });
     (function () {
       "use strict";
       const D = window.Daily;

@@ -73,10 +73,21 @@
         if (b && !(moved && e.detail)) onTap(b.dataset.id); // a drag that ends on a thing isn't a tap (keyboard clicks have detail 0)
       });
       // Tabbing to something off screen brings it into view.
-      layer.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) P.show(e.target.dataset.id); });
+      layer.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible") || document.documentElement.classList.contains("ml-nav")) P.show(e.target.dataset.id); });
       stage.addEventListener("scroll", function () { stage.scrollLeft = stage.scrollTop = 0; });
       window.addEventListener("resize", function () { size(true); });
       if (window.ResizeObserver) new ResizeObserver(function () { size(true); }).observe(stage);
+    },
+    pan: function (dx, dy) { x -= dx; y -= dy; touched = true; draw(); },
+    // The thing nearest the middle of the view: where a keyboard or controller starts.
+    middle: function () {
+      const cx = stage.clientWidth / 2 - x, cy = stage.clientHeight / 2 - y;
+      let best = null, d = Infinity;
+      layer.querySelectorAll(".spot").forEach(function (b) {
+        const q = Math.hypot(b.offsetLeft + b.offsetWidth / 2 - cx, b.offsetTop + b.offsetHeight / 2 - cy);
+        if (q < d) { d = q; best = b; }
+      });
+      return best;
     },
     zoom: function (k) { zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, k); },
     // Open room n: picture plus one button per thing.
@@ -104,7 +115,7 @@
       let t = b.querySelector(".tag");
       if (!t) { t = document.createElement("span"); t.className = "tag"; b.appendChild(t); }
       t.textContent = text; b.classList.add(cls);
-      b.classList.toggle("low", b.offsetTop < 46);
+      b.classList.toggle("low", b.offsetTop < 46 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ml-zoom")) || 1));
     },
     clearClass: function (c) { layer.querySelectorAll("." + c).forEach(function (b) { b.classList.remove(c); }); },
     // Slide the photo so a thing is in view.

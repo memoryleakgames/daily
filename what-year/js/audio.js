@@ -1,14 +1,15 @@
-/* What Year Is This Room? – synthesized sounds (Web Audio, no files). The mute setting is shared by all Daily games. */
+/* What Year Is This Room? – synthesized sounds (Web Audio, no files). Mute and volume come from the shared Settings (../shared/controls.js). */
 (function () {
   "use strict";
   const W = (window.WYR = window.WYR || {});
-  let ac = null, muted = window.Daily.muted();
+  let ac = null, out = null, muted = false, volume = 0.8;
 
   function ctx() {
     if (!ac) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       ac = new AC();
+      out = ac.createGain(); out.gain.value = volume / 0.8; out.connect(ac.destination); // 0.8 (the default) plays as designed
     }
     if (ac.state === "suspended") ac.resume(); // every sound comes from a tap, so iPhone allows this
     return ac;
@@ -21,7 +22,7 @@
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+    o.connect(g).connect(out); o.start(t); o.stop(t + dur + 0.02);
   }
   function noise(start, dur, vol) {
     const a = ctx(); if (!a) return;
@@ -29,13 +30,14 @@
     for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
     const n = a.createBufferSource(), g = a.createGain();
     n.buffer = buf; g.gain.value = vol;
-    n.connect(g).connect(a.destination); n.start(a.currentTime + start);
+    n.connect(g).connect(out); n.start(a.currentTime + start);
   }
   const on = function (f) { return function () { if (!muted) f(); }; };
 
   W.sound = {
     get muted() { return muted; },
-    setMuted: function (m) { muted = window.Daily.muted(m); },
+    setMuted: function (m) { muted = !!m; },
+    setVolume: function (v) { volume = v; if (out) out.gain.value = v / 0.8; },
     click: on(function () { tone(520, 0, 0.04, "square", 0.03); }),
     tick: on(function () { tone(1400, 0, 0.015, "square", 0.012); }),
     // Opening a room: shutter, then the flash charging back up.

@@ -70,9 +70,36 @@ main { flex: 1; width: 100%; max-width: 920px; margin: 0 auto; padding: 20px 16p
 .foot { padding: 14px 16px; text-align: center; font-size: .85rem; color: var(--ink-soft); background: var(--beige); border-top: var(--border); }
 .foot a { font-weight: 700; }
 
-@media (prefers-reduced-motion: reduce) {
-  .screen { animation: none; }
-  .btn { transition: none; }
+/* Motion follows the shared Motion setting, which follows the device unless changed (js/input.js sets the class). */
+html.ml-reduce-motion .screen { animation: none; }
+html.ml-reduce-motion .btn { transition: none; }
+
+/* ---- Settings and TV (studio standard) ---- */
+/* Large and TV text zoom the page (--ml-zoom, from js/menus.js). A puzzle that fills the screen does its own. */
+.daily-head, .foot, body:not(.in-shop):not(.in-room) main { zoom: var(--ml-zoom, 1); }
+.daily-pause { width: min(420px, calc((100vw - 20px) / var(--ml-zoom, 1))); }
+.daily-pause .ml-dlg-body { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ml-dlg.daily-pause .ml-dbtn { background: #fff; }
+.ml-dlg.daily-pause .ml-dbtn[data-ml-back] { background: var(--accent); }
+body.in-shop > .ml-tip, body.in-room > .ml-tip { bottom: auto; top: max(16px, var(--ml-safe, 0px)); } /* the buttons are at the bottom */
+/* Phones held upright: the main button comes before the rules, so it always shows. */
+@media (max-width: 560px) and (max-height: 780px) {
+  #start:not([hidden]) { display: flex; flex-direction: column; }
+  #start .how { order: 2; margin: 18px 0 0; }
+}
+html.ml-nav [tabindex="-1"]:focus { outline: none; }
+@media (min-width: 600px) and (min-height: 600px) {
+  html.ml-tv body { padding: var(--ml-safe); } /* TVs can crop the edges */
+  html.ml-tv body.in-shop, html.ml-tv body.in-room { padding: 0; }
+  html.ml-tv body.in-shop .ml-arcade, html.ml-tv body.in-room .ml-arcade, html.ml-tv body.in-shop .daily-head { display: none; }
+  html.ml-tv .daily-head { border: var(--border); }
+  html.ml-tv .btn, html.ml-tv .icon-btn { min-height: 48px; min-width: 48px; }
+  html.ml-tv main { padding-top: 12px; padding-bottom: 12px; }
+  html.ml-tv .daily-brand small, html.ml-tv .stats dt, html.ml-tv .spread div, html.ml-tv .spread span, html.ml-tv .fine, html.ml-tv .foot,
+  html.ml-tv .kicker, html.ml-tv .recap small { font-size: 1rem; }
+  html.ml-tv .how { display: none; } /* it's in How to play, and the main button has to fit */
+  html.ml-tv .hub .dek { display: none; }
+  html.ml-tv #start h1, html.ml-tv .hub h1 { font-size: 2.2rem; }
 }
 
 /* ---- Short screens (phones held sideways: as little as 700x260, under the 39px arcade bar) ---- */

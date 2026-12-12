@@ -159,6 +159,17 @@ body.in-room main { max-width: none; min-height: 0; padding: 0; display: flex; }
   .grid { margin-bottom: 4px; font-size: 1.2rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .stage.ready .layer img, .stamp.hit svg { animation: none; }
+html.ml-reduce-motion .stage.ready .layer img, html.ml-reduce-motion .stamp.hit svg { animation: none; }
+
+/* ---- Large and TV text. The photo itself isn't zoomed (photo.js measures it), only the words and controls on it. ---- */
+.hud, .dock, .guesses, .zoom, .tag { zoom: var(--ml-zoom, 1); }
+html.ml-nav .spot:focus { z-index: 5; outline: 4px solid var(--sky); outline-offset: 2px; box-shadow: 0 0 0 2px #000; }
+@media (min-width: 600px) and (min-height: 600px) {
+  html.ml-tv { --edge: calc(var(--ml-safe) / var(--ml-zoom, 1)); }
+  html.ml-tv .hud { padding: var(--edge) var(--edge) 4px; font-size: 1rem; }
+  html.ml-tv .dock { padding: 8px var(--edge) var(--edge); }
+  html.ml-tv .guesses { left: var(--edge); } html.ml-tv .zoom { right: var(--edge); }
+  html.ml-tv .tag, html.ml-tv .guesses li, html.ml-tv .slide { font-size: 1rem; }
+  html.ml-tv .hud button { width: 48px; height: 48px; }
+  html.ml-tv .zoom { display: none; } /* Zoom is on the keys and triggers; the photo needs the room */
 }

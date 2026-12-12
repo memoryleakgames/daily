@@ -118,10 +118,4 @@
     } else copy();
   };
 
-  /* ---- Sound setting shared by all Daily games ---- */
-  D.muted = function (m) {
-    if (m === undefined) return store("mld.muted") === true;
-    store("mld.muted", !!m);
-    return !!m;
-  };
 })();

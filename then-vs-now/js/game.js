@@ -95,6 +95,7 @@
     if (preview) notes.push("Preview: puzzle #1 goes live on " + D.prettyDate(LAUNCH) + ".");
     $("s-note").textContent = notes.join(" ");
     show("start");
+    ctl.land($("start"));
   }
 
   function begin(n) {
@@ -271,6 +272,7 @@
       row.append(k, bar); $("spread").appendChild(row);
     }
     show("end");
+    ctl.land($("end"));
   }
 
   function archiveScreen() {
@@ -288,6 +290,7 @@
       li.appendChild(b); list.appendChild(li);
     }
     show("archive");
+    ctl.land($("a-list"));
   }
 
   function share() {
@@ -316,22 +319,40 @@
   tap("next-btn", next);
   tap("share-btn", share);
 
-  const mute = $("mute-btn");
-  function paintMute() {
-    mute.textContent = T.sound.muted ? "🔇" : "🔊";
-    mute.setAttribute("aria-pressed", T.sound.muted ? "true" : "false");
-    mute.setAttribute("aria-label", T.sound.muted ? "Sound off" : "Sound on");
-  }
-  mute.addEventListener("click", function () { T.sound.setMuted(!T.sound.muted); paintMute(); T.sound.click(); });
-  paintMute();
+  /* ---- Keyboard and controllers (../shared/controls.js): up is more, down is less, straight from the shelf ---- */
+  const inRound = function () { return !$("round").hidden; };
+  const ctl = D.controls({
+    actions: {
+      up: { keys: ["ArrowUp", "KeyW"], pad: [12], axis: [1, -1], label: "It costs more", touch: "More" },
+      down: { keys: ["ArrowDown", "KeyS"], pad: [13], axis: [1, 1], label: "It costs less", touch: "Less" },
+      confirm: { keys: ["Enter", "Space"], pad: [0], label: "Next", touch: "Next" }
+    },
+    help: "<p>Five prices from back then. Did they beat inflation?</p><ul>" +
+      "<li>You see something's price in an old year, and what it <b>would</b> cost today if it had only kept up with inflation.</li>" +
+      "<li>Guess: does it <b>really</b> cost more or less than that today?</li>" +
+      "<li>Five rounds, about a minute. A new puzzle every day at midnight.</li></ul>",
+    table: ["up", "down", "confirm", "pause", "help", "mute"],
+    sound: T.sound,
+    play: function () { return inRound() ? $("round") : null; },
+    free: true,
+    quit: startScreen, // picks so far are saved, so "Keep going" carries on
+    back: function () { if ($("start").hidden) startScreen(); },
+    apply: function () { if (inRound()) T.shop.fit(); },
+    tick: function (io) {
+      if (!inRound()) return;
+      if (io.hit("back")) ctl.pause();
+      else if (state.ready) { if (io.hit("confirm") || io.hit("right")) next(); }
+      else if (io.hit("up")) guess("more");
+      else if (io.hit("down")) guess("less");
+    }
+  });
+  $("menu-btn").addEventListener("click", function () { T.sound.click(); ctl.pause(); });
 
   document.addEventListener("keydown", function (e) {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (!$("round").hidden) {
-      if (!state.revealed && (e.key === "ArrowUp" || e.key === "m" || e.key === "M")) { e.preventDefault(); guess("more"); }
-      else if (!state.revealed && (e.key === "ArrowDown" || e.key === "l" || e.key === "L")) { e.preventDefault(); guess("less"); }
-      else if (state.ready && e.key === "ArrowRight") { e.preventDefault(); next(); } // Enter/Space press the focused Next button
-    }
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !inRound() || ctl.open()) return;
+    if (!state.revealed && (e.code === "ArrowUp" || e.code === "KeyW")) { e.preventDefault(); guess("more"); }
+    else if (!state.revealed && (e.code === "ArrowDown" || e.code === "KeyS")) { e.preventDefault(); guess("less"); }
+    else if (state.ready && (e.code === "ArrowRight" || e.code === "KeyD")) { e.preventDefault(); next(); } // Enter/Space press the focused Next button
   });
 
   T.shop.init();
