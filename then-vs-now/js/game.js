@@ -78,7 +78,16 @@
     window.scrollTo(0, 0);
   }
 
+  // A tab left open overnight: load the new day's puzzle, unless a round is open (that one still counts for its own day).
+  function newDay() {
+    if (D.today() === today || !$("round").hidden) return false;
+    location.replace(location.pathname); // without ?p=N, which would reopen an archive puzzle
+    return true;
+  }
+
   function startScreen() {
+    $("round").hidden = true;
+    if (newDay()) return;
     const done = getResult(todayN);
     $("s-kicker").textContent = "Puzzle #" + todayN + " · " + D.prettyDate(preview ? today : D.puzzleDate(LAUNCH, todayN)) + (preview ? " · Preview" : "");
     $("head-num").textContent = "MemoryLeak Daily · #" + todayN;
@@ -310,7 +319,7 @@
   function tap(id, fn) {
     $(id).addEventListener("click", function () { T.sound.unlock(); fn(); });
   }
-  tap("play-btn", function () { T.sound.click(); begin(todayN); });
+  tap("play-btn", function () { T.sound.click(); if (!newDay()) begin(todayN); });
   tap("s-archive-btn", function () { T.sound.click(); archiveScreen(); });
   tap("e-archive-btn", function () { T.sound.click(); archiveScreen(); });
   tap("a-back-btn", function () { T.sound.click(); startScreen(); });
@@ -354,6 +363,10 @@
     else if (!state.revealed && (e.code === "ArrowDown" || e.code === "KeyS")) { e.preventDefault(); guess("less"); }
     else if (state.ready && (e.code === "ArrowRight" || e.code === "KeyD")) { e.preventDefault(); next(); } // Enter/Space press the focused Next button
   });
+
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) newDay(); });
+  window.addEventListener("focus", newDay);
+  window.addEventListener("pageshow", newDay);
 
   T.shop.init();
   if (/[?&]motion(=|&|$)/.test(location.search)) document.body.classList.add("motion"); // test: animate despite reduced motion
