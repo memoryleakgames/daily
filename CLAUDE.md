@@ -47,7 +47,9 @@ player-facing copy and every price, generated from items.js on 4 Dec 2026): http
   `id` once scheduled. Fixing a price is fine; if the fix flips the answer, check that day still has both answers.
 - Inflation = then × CPI[now year] / CPI[then year] (CPI-U annual averages in items.js). Rounds within 10% of the
   inflation price are left out by the script (coin-flips). Each round needs the joke for the answer it produces.
-- Top up the schedule a quarter at a time, well before it runs out (90 days at first: puzzles #1–#90).
+- After the last scheduled day the puzzles start again from #1 while the number keeps counting (`puzzle()` in game.js), so
+  it never runs out (90 days at first: #91 repeats #1 on 14 Mar 2027). Adding days is optional. The script first writes in
+  the repeats already shown, so run it on the day you publish.
 - No guilt: no countdowns, reminders or "save your streak" warnings. A broken streak gets a joke.
 - Saved data: `localStorage` `mld.<game>` (results by puzzle number), `mld.<game>.progress` (mid-puzzle picks, so a
   reload doesn't give a second go), `mld.muted`.

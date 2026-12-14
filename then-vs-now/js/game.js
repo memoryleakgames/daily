@@ -21,7 +21,6 @@
   let todayN = D.puzzleNumber(LAUNCH, today);
   const preview = todayN < 1;
   if (preview) todayN = 1;
-  const lastN = Math.min(todayN, T.SCHEDULE.length);
 
   let state = null; // { n, rounds, picks, i, revealed }
 
@@ -33,7 +32,9 @@
     const ans = infl === 0 ? "more" : now === 0 ? "less" : now > infl ? "more" : "less";
     return { item: it, year: +year, then: then, nowYear: nowYear, now: now, infl: infl, ans: ans };
   }
-  function puzzle(n) { return (T.SCHEDULE[n - 1] || []).map(makeRound); }
+  // Past the end of the schedule the puzzles start again from #1, so there is always one today. The number keeps counting.
+  // make_schedule.py writes the repeats already shown into the schedule before it adds new days, so they never change.
+  function puzzle(n) { return T.SCHEDULE[(n - 1) % T.SCHEDULE.length].map(makeRound); }
 
   /* ---- Money ---- */
   function hasFraction(x) { return Math.abs(x * 100 - Math.round(x * 100)) > 1e-6; }
@@ -93,13 +94,7 @@
     $("head-num").textContent = "MemoryLeak Daily · #" + todayN;
     const st = D.stats(GAME, todayN, ROUNDS);
     const notes = [];
-    if (todayN > T.SCHEDULE.length) {
-      $("play-btn").hidden = true;
-      notes.push("We're printing new price tags. Today's puzzle isn't ready yet; the archive is.");
-    } else {
-      $("play-btn").hidden = false;
-      $("play-btn").textContent = done ? "See today's result ▶" : (picksSoFar(todayN).length ? "Keep going ▶" : "Play today's puzzle ▶");
-    }
+    $("play-btn").textContent = done ? "See today's result ▶" : (picksSoFar(todayN).length ? "Keep going ▶" : "Play today's puzzle ▶");
     if (st.current > 1) notes.push("Streak: " + st.current + " days in a row.");
     if (preview) notes.push("Preview: puzzle #1 goes live on " + D.prettyDate(LAUNCH) + ".");
     $("s-note").textContent = notes.join(" ");
@@ -286,7 +281,7 @@
 
   function archiveScreen() {
     const list = $("a-list"); list.innerHTML = "";
-    for (let n = lastN; n >= 1; n--) {
+    for (let n = todayN; n >= 1; n--) {
       const res = getResult(n);
       const li = document.createElement("li");
       const b = document.createElement("button"); b.type = "button"; b.className = "a-item" + (res ? " done" : "");
@@ -379,5 +374,5 @@
 
   // Open: ?p=N goes straight to an archive puzzle; otherwise the start screen.
   const p = parseInt(new URLSearchParams(location.search).get("p"), 10);
-  if (p >= 1 && p <= lastN) begin(p); else startScreen();
+  if (p >= 1 && p <= todayN) begin(p); else startScreen();
 })();

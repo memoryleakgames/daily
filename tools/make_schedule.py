@@ -6,6 +6,9 @@ puzzle, puzzle #1 first. Each round is "item-id@year".
 Past days never change: the script keeps every day already in schedule.js and only adds days until there are N
 (default 90). --rebuild throws the old schedule away; only do that before launch, or the archive changes.
 
+After the last day the game starts again from puzzle #1 (game.js), so it never runs out. Adding days later first
+writes in the repeats people have already played, up to two days from now, and puts new puzzles after them.
+
 Rules for a day (relaxed step by step only when the item list can't meet them):
   - every round is a fair call: today's real price is more than 10% above or below the inflation-only price;
   - both answers appear, and never all five the same (at least 2 of each where possible);
@@ -14,6 +17,7 @@ Rules for a day (relaxed step by step only when the item list can't meet them):
   - rounds run from the most obvious (biggest gap) to the closest call.
 --report prints every item + year with its answer and gap, and any that are left out.
 """
+import datetime
 import json
 import math
 import random
@@ -71,6 +75,13 @@ def existing():
     return json.loads(m.group(1)) if m else []
 
 
+def shown_days():
+    """How many puzzles could have been played by now, plus two days for time zones and publishing."""
+    src = (ROOT / "shared" / "daily.js").read_text(encoding="utf-8")
+    launch = re.search(r'"then-vs-now": "(\d{4}-\d{2}-\d{2})"', src).group(1)
+    return (datetime.date.today() - datetime.date.fromisoformat(launch)).days + 3
+
+
 def pick_day(pool, history, rng):
     """Pick 5 rounds for the next day, relaxing the rules only if needed."""
     for item_gap, combo_gap, min_each, max_cat in [(ITEM_GAP, COMBO_GAP, 2, 2), (7, 45, 2, 2), (5, 30, 1, 2),
@@ -115,6 +126,14 @@ def main():
         for k in day:
             if k not in known:
                 print(f"  warning: puzzle #{i + 1} uses {k}, which is no longer in items.js")
+    if 0 < kept < days:
+        shown = shown_days()
+        if shown > kept and days < shown:
+            sys.exit(f"Puzzles up to #{shown} may already have been played as repeats. Use --days {shown + 1} or more.")
+        while len(sched) < shown:
+            sched.append(sched[len(sched) % kept])
+        if len(sched) > kept:
+            print(f"Wrote in {len(sched) - kept} repeated days that were already shown.")
     rng = random.Random(20261204 + kept)
     while len(sched) < days:
         sched.append(pick_day(pool, sched, rng))

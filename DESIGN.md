@@ -14,7 +14,7 @@ Full design doc: https://claude.ai/artifact/WJwJzTb2rX3C5Fp6xhacqh. This is the 
 
 ## Daily puzzle
 - Puzzle number from the player's local date; new puzzle at local midnight. The schedule ships in a JS file, built by
-  a script from the item list. Launch with 90 days; top up a quarter at a time.
+  a script from the item list. Launch with 90 days; after that they start again from #1 unless more are added.
 
 ## Content
 - US dollars, US sources and American English. About 75–100 items, each priced in several years (mostly 1985–2010) so an
